@@ -1,5 +1,5 @@
 '''
-''' Copyright (C) 2000, 2001 Loic Dachary
+''' Copyright (C) 2000, 2001, 2002 Loic Dachary <loic@senga.org>
 '''
 ''' This program is free software; you can redistribute it and/or modify
 ''' it under the terms of the GNU General Public License as published by
@@ -69,13 +69,13 @@ must always be big endian. When using
 .I iconv(3) 
 to translate strings, one should use UTF-16BE instead of UTF-16 to ensure
 that it is big endian (BE).
-For more information check RFC2781 (http://www.faqs.org/rfcs/rfc2781.html).
+For more information check RFC2781 (http://www.faqs.org/rfcs/rfc2781.html: UTF-16, an encoding of ISO 10646).
 
 The 
 .I unac
 library uses the Unicode database to map accented letters to their unaccented
 equivalent. Mapping tables are generated from the 
-.I UnicodeData-3.0.1.txt
+.I UnicodeData-3.2.0.txt
 file by the 
 .I builder
 perl script. Those tables are inserted in the 
@@ -90,7 +90,7 @@ occupies less than 25Kbytes where a unique table would occupy around
 characters do not have unaccented equivalent. The Unicode charset is
 divided in 32 entries blocks and each block is stored sperately. An
 index is used to map a given block number to a block variable containing
-data for the unaccentuation mapping. As many blocks only contain zero,
+data for the unaccentuation mapping. Since many blocks only contain zero,
 they all point to the same variable therefore reducing the space used.
 Beside this simple optimization, a table listing the actual position
 of the unaccented replacement within a block is necessary because they
@@ -106,8 +106,8 @@ applying a
 .I compatibility decomposition 
 and then stripping all characters that belong to the 
 .I mark
-category. For a precise definition see the Unicode-3.0 normalization
-forms at http://www.unicode.org/unicode/reports/tr15/.
+category. For a precise definition see the Unicode-3.2 normalization
+forms at http://www.unicode.org/unicode/reports/tr28/.
 
 .SH FUNCTIONS
 
@@ -216,9 +216,8 @@ unaccent(1), iconv(3)
 .nf
 .ft CW
 http://www.unicode.org/
-http://www.sourceforge.net/projects/ustring/
 http://www.alphaworks.ibm.com/tech/icu/
-http://www.gnu.org/manual/glibc-2.0.6/libc.html
+http://www.gnu.org/manual/glibc-2.2.5/libc.html
 .ft R
 .fi
 

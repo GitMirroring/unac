@@ -1,4 +1,4 @@
-$Header: /sources/unac/unac/README,v 1.2.2.1 2001/07/19 14:05:59 loic Exp $
+$Header: /sources/unac/unac/README,v 1.2.2.2 2002/07/03 08:22:03 loic Exp $
 
 What is it ?
 ------------
@@ -22,8 +22,8 @@ How to install it ?
 -------------------
 
 For OS that are not GNU/Linux we recommend to use the iconv library
-provided by Bruno Haible <haible@clisp.cons.org> at
-ftp://ftp.ilog.fr/pub/Users/haible/gnu/libiconv-1.3.tar.gz. Under
+provided by Bruno Haible <haible@ilog.fr> at
+ftp://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.8.tar.gz. Under
 Solaris-2.6 the native iconv library is not able to convert from
 ISO-8859-1 to UTF-16 directly, it must do ISO-8859-1 -> UTF-8 ->
 UTF-16 and vice versa.

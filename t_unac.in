@@ -1,6 +1,6 @@
 #!@SH@
 
-@PERL@ $srcdir/builder -reference -database $srcdir/UnicodeData-3.0.1.txt > unac.reference
+@PERL@ builder -reference -database $srcdir/UnicodeData-@UNICODE_VERSION@.txt > unac.reference
 
 if ./unactest | diff -b - unac.reference
 then

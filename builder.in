@@ -1,4 +1,21 @@
 #
+# Copyright (C) 2000, 2001, 2002 Loic Dachary <loic@senga.org>
+#
+# This program is free software; you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation; either version 2 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program; if not, write to the Free Software
+# Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
+#
+#
 # Generate a table mapping UTF-16 characters to their unaccented
 # equivalent. Some characters such as fi (one character) are expanded
 # into two letters : f and i. In Unicode jargon it means that the table
@@ -6,14 +23,14 @@
 # were stripped.
 #
 # The format of the $base file can be found at:
-# http://www.unicode.org/Public/3.0-Update1/UnicodeData-3.0.1.html
+# http://www.unicode.org/Public/3.2-Update/UnicodeData-3.2.0.html
 #
 use strict;
 
 use Getopt::Long;
 
 sub main {
-    my($base) = "UnicodeData-3.0.1.txt";
+    my($base) = "UnicodeData-@UNICODE_VERSION@.txt";
     my($verbose);
     my($source);
     my($reference);
