@@ -12,6 +12,7 @@ t_unac
 *.la
 unaccent
 unactest
+unactest1
 unac.reference
 *.rpm
 *.tar.gz
