@@ -2,7 +2,7 @@
 
 set -e
 
-if `type autoconf2.50` > /dev/null 2>&1
+if type autoconf2.50 > /dev/null 2>&1
 then
     #
     # Most likely Debian style with auto detection of 
@@ -19,7 +19,7 @@ else
     autoconf=autoconf-2.53
     automake=automake-1.5
     autoheader=autoheader-2.53
-    aclocal=aclocal-2.53
+    aclocal=aclocal-1.5
 fi
 
 libtoolize --copy --force
