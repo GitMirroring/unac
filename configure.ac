@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2000, 2001, 2002 Loic Dachary <loic@senga.org>
+# Copyright (C) 2000, 2001, 2002, 2003 Loic Dachary <loic@senga.org>
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -24,7 +24,7 @@ AC_SUBST(MINOR_VERSION)
 MICRO_VERSION=[`expr $VERSION : '[0-9][0-9]*\.[0-9][0-9]*\.\([0-9][0-9]*\)'`]
 AC_SUBST(MICRO_VERSION)
 AM_INIT_AUTOMAKE([unac], $VERSION, nosubst)
-AC_PREREQ(2.13)
+AC_PREREQ(2.50)
 
 AM_CONFIG_HEADER(config.h)
 
@@ -33,7 +33,7 @@ AC_PROG_MAKE_SET
 dnl
 dnl Unicode version used by unac, as published at http://www.unicode.org/Public/
 dnl
-UNICODE_VERSION=3.2.0
+UNICODE_VERSION=4.0.0
 AC_SUBST(UNICODE_VERSION)
 
 AC_PROG_CC

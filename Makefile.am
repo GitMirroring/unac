@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2000, 2001, 2002 Loic Dachary <loic@senga.org>
+# Copyright (C) 2000, 2001, 2002, 2003 Loic Dachary <loic@senga.org>
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -72,7 +72,7 @@ DISTCLEANFILES = config.log config.status
 UNICODEDATA = UnicodeData-$(UNICODE_VERSION).txt
 
 EXTRA_DIST = builder.in $(UNICODEDATA) .version t_unac.in \
-	unaccent.1 unac.3
+	unaccent.1 unac.3 unaccent-local-map.perl
 
 pkgconfigdir = ${libdir}/pkgconfig
 pkgconfig_DATA = unac.pc
