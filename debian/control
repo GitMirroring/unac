@@ -2,8 +2,8 @@ Source: unac
 Section: devel
 Priority: optional
 Maintainer: Rémi Perrot <remi.perrot@torrep.org>
-Build-Deps: debhelper
-Standards-Version: 3.5.0.0
+Build-Depends: debhelper (>> 3.0.0)
+Standards-Version: 3.5.2
 
 Package: libunac1
 Section: libs
@@ -35,7 +35,7 @@ Description: A C programmer's library that removes accents from a string.
 Package: unaccent
 Section: utils
 Architecture: any
-Depends: libunac1 (= ${Source-Version})
+Depends: ${shlibs:Depends}
 Description: Replace accented letters by their unaccented equivalent
  read data from stdin, replace accented letters by their unaccented
  equivalent and write the result on stdout.

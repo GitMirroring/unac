@@ -11,7 +11,7 @@ dnl
 dnl Same semantic as AC_CHECK_HEADER except that it aborts the configuration
 dnl script if the header file is not found.
 dnl
-dnl @version $Id: acinclude.m4,v 1.2 2000/09/28 16:22:24 loic Exp $
+dnl @version $Id: acinclude.m4,v 1.2.2.1 2001/07/19 14:05:59 loic Exp $
 dnl @author Loic Dachary <loic@senga.org>
 dnl
 AC_DEFUN([AC_MANDATORY_HEADER],
@@ -36,7 +36,7 @@ dnl
 dnl Same semantic as AC_CHECK_HEADERS except that it aborts the configuration
 dnl script if one of the headers file is not found.
 dnl
-dnl @version $Id: acinclude.m4,v 1.2 2000/09/28 16:22:24 loic Exp $
+dnl @version $Id: acinclude.m4,v 1.2.2.1 2001/07/19 14:05:59 loic Exp $
 dnl @author Loic Dachary <loic@senga.org>
 dnl 
 AC_DEFUN([AC_MANDATORY_HEADERS],
@@ -55,7 +55,7 @@ dnl
 dnl Same semantic as AC_CHECK_LIB except that it aborts the configuration
 dnl script if the library is not found or compilation fails.
 dnl
-dnl @version $Id: acinclude.m4,v 1.2 2000/09/28 16:22:24 loic Exp $
+dnl @version $Id: acinclude.m4,v 1.2.2.1 2001/07/19 14:05:59 loic Exp $
 dnl @author Loic Dachary <loic@senga.org>
 dnl
 AC_DEFUN([AC_MANDATORY_LIB],
@@ -109,7 +109,7 @@ dnl Currently supports g++ and gcc.
 dnl This macro must be put after AC_PROG_CC and AC_PROG_CXX in
 dnl configure.in
 dnl
-dnl @version $Id: acinclude.m4,v 1.2 2000/09/28 16:22:24 loic Exp $
+dnl @version $Id: acinclude.m4,v 1.2.2.1 2001/07/19 14:05:59 loic Exp $
 dnl @author Loic Dachary <loic@senga.org>
 dnl
 
@@ -139,73 +139,3 @@ unset ac_compile_warnings_msg
 unset ac_compile_warnings_opt
 ])
 
-dnl @synopsis CHECK_ICONV()
-dnl
-dnl This macro searches for an installed iconv library. If nothing
-dnl was specified when calling configure, it searches first in /usr/local
-dnl and then in /usr. If the --with-iconv=DIR is specified, it will try
-dnl to find it in DIR/include/iconv.h and DIR/lib/libiconv.a. 
-dnl If --without-iconv is specified, the library is not searched at all.
-dnl
-dnl If either the header file (iconv.h) or the library (libiconv) is not
-dnl found, the configuration exits on error.
-dnl
-dnl The macro defines the symbol HAVE_LIBICONV if the library is found. 
-dnl You should use autoheader to include a definition for this symbol in 
-dnl a config.h.in file. Sample usage in a C/C++ source is as follows:
-dnl
-dnl   #ifdef HAVE_LIBICONV
-dnl   #include <iconv.h>
-dnl   #endif /* HAVE_LIBICONV */
-dnl
-dnl @version $Id: acinclude.m4,v 1.2 2000/09/28 16:22:24 loic Exp $
-dnl @author Loic Dachary <loic@senga.org>
-dnl
-AC_DEFUN([CHECK_ICONV],
-#
-# Handle user hints
-#
-[
-AC_MSG_CHECKING(if iconv is wanted)
-AC_ARG_WITH(iconv,
-[  --with-iconv[=DIR] root directory path of iconv installation [defaults to
-		    /usr/local or /usr if not found in /usr/local]
-  --without-iconv to disable iconv usage completely],
-[if test "$withval" != no ; then
-  AC_MSG_RESULT(yes)
-  if test "$withval" = "yes"
-  then
-    ICONV_HOME=/usr/local
-    if test ! -f "${ICONV_HOME}/include/iconv.h"
-    then
-      ICONV_HOME=/usr
-    fi
-  else
-    ICONV_HOME="$withval"
-  fi
-else
-  AC_MSG_RESULT(no)
-fi], [
-AC_MSG_RESULT(no)
-])
-
-#
-# Locate iconv, if wanted
-#
-if test -n "${ICONV_HOME}"
-then
-  #
-  # Adding /usr/lib or /usr/include to the flags/libs may
-  # hurt if using a compiler not installed in the standard 
-  # place.
-  #
-  if test "${ICONV_HOME}" != "/usr"
-  then
-    LDFLAGS="-L${ICONV_HOME}/lib $LDFLAGS"
-    CPPFLAGS="-I${ICONV_HOME}/include $CPPFLAGS"
-  fi
-
-  AC_MANDATORY_LIB(iconv, main)
-  AC_MANDATORY_HEADERS(iconv.h)
-fi
-])

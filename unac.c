@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2000 Loic Dachary
+ * Copyright (C) 2000, 2001 Loic Dachary
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,6 +19,14 @@
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif /* HAVE_CONFIG_H */
+
+/*
+ * If configure.in has not defined this symbol, assume const. It
+ * does not harm much: a warning will be issued during compilation.
+ */
+#ifndef ICONV_CONST
+#define ICONV_CONST
+#endif /* ICONV_CONST */
 
 #include <stdlib.h>
 #include <string.h>
@@ -9216,7 +9224,7 @@ static int convert(const char* from, const char* to,
     return -1;
   }
   do {
-    if(iconv(cd, &in, &in_length, &out, &out_remain) == (size_t)-1) {
+    if(iconv(cd, (ICONV_CONST char **) &in, &in_length, &out, &out_remain) == (size_t)-1) {
       switch(errno) {
       case EILSEQ:
 	/*
@@ -9237,7 +9245,7 @@ static int convert(const char* from, const char* to,
 	if(from_utf16) {
 	  const char* tmp = space;
 	  size_t tmp_length = 2;
-	  if(iconv(cd, &tmp, &tmp_length, &out, &out_remain) == (size_t)-1) {
+	  if(iconv(cd, (ICONV_CONST char **) &tmp, &tmp_length, &out, &out_remain) == (size_t)-1) {
 	    if(errno == E2BIG)
 	      /* fall thru to the E2BIG case below */;
 	    else
@@ -9269,18 +9277,6 @@ static int convert(const char* from, const char* to,
       default:
 	return -1;
 	break;
-      }
-      /*
-       * The output does not fit in the current out buffer, enlarge it.
-       */
-      {
-	int length = out - out_base;
-	out_size *= 2;
-	/* +1 for null */
-	out_base = realloc(out_base, out_size + 1);
-	if(out_base == 0) return -1;
-	out = out_base + length;
-	out_remain = out_size - length;
       }
     }
   } while(in_length > 0);

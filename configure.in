@@ -13,6 +13,11 @@ AM_CONFIG_HEADER(config.h)
 
 AC_PROG_MAKE_SET
 
+dnl Checks for programs.
+AC_PROG_CC
+AC_AIX
+AC_COMPILE_WARNINGS
+
 AM_PROG_LIBTOOL
 
 AC_PATH_PROG(PERL, perl, /usr/bin/perl)
@@ -21,12 +26,7 @@ AC_PATH_PROG(SH, sh, /bin/sh)
 dnl Initialize maintainer mode
 AM_MAINTAINER_MODE
 
-dnl Checks for programs.
-AC_PROG_CC
-AC_AIX
-AC_COMPILE_WARNINGS
-
-CHECK_ICONV(iconv, iconv_open)
+AM_ICONV
 
 AC_CHECK_FUNCS(iconv_open)
 if test "$ac_cv_func_iconv_open" = yes

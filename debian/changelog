@@ -1,3 +1,13 @@
+unac (1.5.0-1) unstable; urgency=low
+
+  * New upstream version
+  * upgrade copyright information to conform with new standard
+  * upgrade rules file from modern debhelper template
+  * move doc files from unaccent package to libunac1 package so that
+    docs are always available whatever package you install.
+
+ -- Loic Dachary (OuoU) <loic@gnu.org>  Thu, 19 Jul 2001 10:59:44 +0200
+
 unac (1.4.0-1) unstable; urgency=low
 
   * New upstream version
