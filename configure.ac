@@ -30,12 +30,12 @@ AM_CONFIG_HEADER(config.h)
 
 AC_PROG_MAKE_SET
 
-dnl Unicode version, as published at http://www.unicode.org/Public/
-
+dnl
+dnl Unicode version used by unac, as published at http://www.unicode.org/Public/
+dnl
 UNICODE_VERSION=3.2.0
 AC_SUBST(UNICODE_VERSION)
 
-dnl Checks for programs.
 AC_PROG_CC
 AC_AIX
 AC_COMPILE_WARNINGS
@@ -45,19 +45,18 @@ AM_PROG_LIBTOOL
 AC_PATH_PROG(PERL, perl, /usr/bin/perl)
 AC_PATH_PROG(SH, sh, /bin/sh)
 
-dnl Initialize maintainer mode
 AM_MAINTAINER_MODE
 
 AM_ICONV
 
-AC_CHECK_FUNCS(iconv_open)
-if test "$ac_cv_func_iconv_open" = yes
-then
-	:
-else
-	AC_MSG_ERROR(iconv_open not found try to install replacement from
+AC_CHECK_FUNCS(iconv_open,,AC_MSG_ERROR([
+iconv_open not found try to install replacement from
 http://www.gnu.org/software/libiconv/
-ftp://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.8.tar.gz)
-fi
+ftp://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.8.tar.gz]))
 
-AC_OUTPUT(Makefile unac.spec t_unac builder, chmod +x t_unac)
+AC_CHECK_FUNCS(vsnprintf)
+
+AC_LIBSOURCES(getopt.c)
+AC_CHECK_FUNCS(getopt_long,,[AC_LIBOBJ(getopt)])
+
+AC_OUTPUT(Makefile unac.pc unac.spec t_unac builder, chmod +x t_unac)
