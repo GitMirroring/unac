@@ -1,5 +1,8 @@
 Version 1.5.0
 
+* Better detection of the iconv library, using the AM_ICONV
+  macro of Bruno Haible.
+
 * Minor documentation upgrades.
 
 Version 1.4.0

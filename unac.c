@@ -20,6 +20,14 @@
 #include "config.h"
 #endif /* HAVE_CONFIG_H */
 
+/*
+ * If configure.in has not defined this symbol, assume const. It
+ * does not harm much: a warning will be issued during compilation.
+ */
+#ifndef ICONV_CONST
+#define ICONV_CONST
+#endif /* ICONV_CONST */
+
 #include <stdlib.h>
 #include <string.h>
 #include <iconv.h>
@@ -9216,7 +9224,7 @@ static int convert(const char* from, const char* to,
     return -1;
   }
   do {
-    if(iconv(cd, &in, &in_length, &out, &out_remain) == (size_t)-1) {
+    if(iconv(cd, (ICONV_CONST char **) &in, &in_length, &out, &out_remain) == (size_t)-1) {
       switch(errno) {
       case EILSEQ:
 	/*
@@ -9237,7 +9245,7 @@ static int convert(const char* from, const char* to,
 	if(from_utf16) {
 	  const char* tmp = space;
 	  size_t tmp_length = 2;
-	  if(iconv(cd, &tmp, &tmp_length, &out, &out_remain) == (size_t)-1) {
+	  if(iconv(cd, (ICONV_CONST char **) &tmp, &tmp_length, &out, &out_remain) == (size_t)-1) {
 	    if(errno == E2BIG)
 	      /* fall thru to the E2BIG case below */;
 	    else

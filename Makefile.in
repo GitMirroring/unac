@@ -80,6 +80,9 @@ host_triplet = @host@
 AS = @AS@
 CC = @CC@
 DLLTOOL = @DLLTOOL@
+ECHO = @ECHO@
+EXEEXT = @EXEEXT@
+LIBICONV = @LIBICONV@
 LIBTOOL = @LIBTOOL@
 LN_S = @LN_S@
 MAINT = @MAINT@
@@ -88,10 +91,12 @@ MAKEINFO = @MAKEINFO@
 MICRO_VERSION = @MICRO_VERSION@
 MINOR_VERSION = @MINOR_VERSION@
 OBJDUMP = @OBJDUMP@
+OBJEXT = @OBJEXT@
 PACKAGE = @PACKAGE@
 PERL = @PERL@
 RANLIB = @RANLIB@
 SH = @SH@
+STRIP = @STRIP@
 
 EXTRA_DIST = builder UnicodeData-3.0.1.txt .version t_unac.in 	unaccent.1 unac.3
 
@@ -149,11 +154,13 @@ LDFLAGS = @LDFLAGS@
 LIBS = @LIBS@
 libunac_la_LIBADD = 
 libunac_la_OBJECTS =  unac.lo
+bin_PROGRAMS =  unaccent$(EXEEXT)
+noinst_PROGRAMS =  unactest$(EXEEXT) unactest1$(EXEEXT)
 PROGRAMS =  $(bin_PROGRAMS) $(noinst_PROGRAMS)
 
-unaccent_OBJECTS =  unaccent.o
-unactest_OBJECTS =  unactest.o
-unactest1_OBJECTS =  unactest1.o
+unaccent_OBJECTS =  unaccent.$(OBJEXT)
+unactest_OBJECTS =  unactest.$(OBJEXT)
+unactest1_OBJECTS =  unactest1.$(OBJEXT)
 CFLAGS = @CFLAGS@
 COMPILE = $(CC) $(DEFS) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS)
 LTCOMPILE = $(LIBTOOL) --mode=compile $(CC) $(DEFS) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS)
@@ -183,7 +190,7 @@ OBJECTS = $(libunac_la_OBJECTS) $(unaccent_OBJECTS) $(unactest_OBJECTS) $(unacte
 
 all: all-redirect
 .SUFFIXES:
-.SUFFIXES: .S .c .lo .o .s
+.SUFFIXES: .S .c .lo .o .obj .s
 $(srcdir)/Makefile.in: @MAINTAINER_MODE_TRUE@ Makefile.am $(top_srcdir)/configure.in $(ACLOCAL_M4) 
 	cd $(top_srcdir) && $(AUTOMAKE) --gnu Makefile
 
@@ -256,6 +263,11 @@ uninstall-libLTLIBRARIES:
 	  $(LIBTOOL)  --mode=uninstall rm -f $(DESTDIR)$(libdir)/$$p; \
 	done
 
+# FIXME: We should only use cygpath when building on Windows,
+# and only if it is available.
+.c.obj:
+	$(COMPILE) -c `cygpath -w $<`
+
 .s.o:
 	$(COMPILE) -c $<
 
@@ -264,6 +276,7 @@ uninstall-libLTLIBRARIES:
 
 mostlyclean-compile:
 	-rm -f *.o core *.core
+	-rm -f *.$(OBJEXT)
 
 clean-compile:
 
@@ -325,16 +338,16 @@ distclean-noinstPROGRAMS:
 
 maintainer-clean-noinstPROGRAMS:
 
-unaccent: $(unaccent_OBJECTS) $(unaccent_DEPENDENCIES)
-	@rm -f unaccent
+unaccent$(EXEEXT): $(unaccent_OBJECTS) $(unaccent_DEPENDENCIES)
+	@rm -f unaccent$(EXEEXT)
 	$(LINK) $(unaccent_LDFLAGS) $(unaccent_OBJECTS) $(unaccent_LDADD) $(LIBS)
 
-unactest: $(unactest_OBJECTS) $(unactest_DEPENDENCIES)
-	@rm -f unactest
+unactest$(EXEEXT): $(unactest_OBJECTS) $(unactest_DEPENDENCIES)
+	@rm -f unactest$(EXEEXT)
 	$(LINK) $(unactest_LDFLAGS) $(unactest_OBJECTS) $(unactest_LDADD) $(LIBS)
 
-unactest1: $(unactest1_OBJECTS) $(unactest1_DEPENDENCIES)
-	@rm -f unactest1
+unactest1$(EXEEXT): $(unactest1_OBJECTS) $(unactest1_DEPENDENCIES)
+	@rm -f unactest1$(EXEEXT)
 	$(LINK) $(unactest1_LDFLAGS) $(unactest1_OBJECTS) $(unactest1_LDADD) $(LIBS)
 
 install-man1:
@@ -676,15 +689,6 @@ rpm:
 	rpm -ba --clean --rmsource $$RPM_TOPDIR/SPECS/$(PACKAGE).spec ; \
 	mv $$RPM_TOPDIR/RPMS/i386/$(PACKAGE)-$(VERSION)-1.i386.rpm . ; \
 	mv $$RPM_TOPDIR/SRPMS/$(PACKAGE)-$(VERSION)-1.src.rpm .
-
-#
-# After this go to sourceforge.net/projects/unac, login, click file release
-# and follow instructions.
-#
-distribute:
-	ncftpput -V download.sourceforge.net /incoming $(PACKAGE)-$(VERSION)-1.i386.rpm
-	ncftpput -V download.sourceforge.net /incoming $(PACKAGE)-$(VERSION)-1.src.rpm
-	ncftpput -V download.sourceforge.net /incoming $(PACKAGE)-$(VERSION).tar.gz
 
 # Tell versions [3.59,3.63) of GNU make to not export all variables.
 # Otherwise a system limit (for SysV at least) may be exceeded.
