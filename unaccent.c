@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2000, 2001 Loic Dachary
+ * Copyright (C) 2000, 2001, 2002, 2003 Loic Dachary
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -113,7 +113,7 @@ int main(int argc, char** argv) {
       }
 
       if(debug_level > UNAC_DEBUG_NONE)
-	fprintf(stderr, "unaccented version is");
+	fprintf(stderr, "unaccented version is ");
       printf("%.*s\n", unaccented_length, unaccented);
 
       if(optind < argc) {

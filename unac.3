@@ -1,5 +1,5 @@
 '''
-''' Copyright (C) 2000, 2001, 2002 Loic Dachary <loic@senga.org>
+''' Copyright (C) 2000, 2001, 2002, 2003 Loic Dachary <loic@senga.org>
 '''
 ''' This program is free software; you can redistribute it and/or modify
 ''' it under the terms of the GNU General Public License as published by
@@ -33,7 +33,7 @@ int unac_string(const char* charset,
 int unac_string_utf16(const char* in, int in_length,
 		char** out, int* out_length);
 
-/* MACRO: side effect on unaccented and length */
+/* MACRO: side effect on unaccented and length arguments */
 unac_char_utf16(unsigned short c, 
                 unsigned short* unaccented,
                 int length);
@@ -41,11 +41,12 @@ unac_char_utf16(unsigned short c,
 const char* unac_version()
 
 /* 
- * level: UNAC_DEBUG_NONE UNAC_DEBUG_LOW UNAC_DEBUG_HIGH
+ * The level argument can be one of: 
+ *    UNAC_DEBUG_NONE UNAC_DEBUG_LOW UNAC_DEBUG_HIGH
  */
 void unac_debug(int level)
 
-/* typedef void (*unac_debug_print_t)(const char* message, void* data); */
+typedef void (*unac_debug_print_t)(const char* message, void* data);
 void unac_debug_callback(int level, unac_debug_print_t function, void* data)
 
 .ft R
@@ -65,7 +66,7 @@ converts the string into UTF-16 and calls the
 .B unac_string_utf16
 function to remove all accents from the UTF-16 version. The unaccented
 string is then converted into the original charset (ISO-8859-15 for
-instance) and sent back to the caller of 
+instance) and returned to the caller of 
 .B unac_string.
 
 .I unac
@@ -85,32 +86,35 @@ done with
 .I iconv(3).
 The
 .B iconv -l 
-will list all available charsets. Using UTF-16 as a pivot implies an
+command will list all available charsets. Using UTF-16 as a pivot implies an
 overhead but ensures that accents can be removed from all character
 for which there is an equivalent character in Unicode.
 
 .B unac_char_utf16
-is a macro that returns a pointer to the unaccented equivalent
-of any UTF-16 character. It is the basic building block of 
+is a CPP macro that returns a pointer to the unaccented equivalent
+of a given UTF-16 character. It is the basic building block of 
 .I unac.
 
 .B unac_string_utf16
 repeatidly applies the 
 .B unac_char_utf16
-function on each character of an UTF-16 string.
+macro to each character of an UTF-16 string.
 
 .SH FUNCTIONS
 
 .TP
-.B int unac_string(const char* charset, const char* in, int in_length, char** out, int* out_length)
+.B int unac_string(const char* charset, const char* in, size_t in_length, char** out, size_t* out_length)
 
 Returns the unaccented equivalent of the string
 .B 'in'
 of length
-.B 'in_length'.
+.B 'in_length'
+bytes.
 The returned string is stored in the pointer pointed by the
 .B 'out'
-argument and the length of the string is stored in the integer pointed by
+argument and the length of the
+.B 'out'
+string, in bytes, is stored in the integer pointed by
 the
 .B 'out_length '
 argument. 
@@ -127,14 +131,14 @@ and
 will be replaced with the return values when the function returns
 on success. The
 .B '*out'
-pointer may point to a memory location that has been reallocated 
+pointer may point to a memory location that has been reallocated (using
+.I realloc(3))
 by the
 .B unac_string
-function. There is no guarantee that '*out' is identical to the
-value given by the caller and the malloc'ed memory location given
-by the caller may not be useable when the function returns (either
-error or success).
-If the
+function. There is no guarantee that '*out' is identical to the value
+given by the caller. The pointer provided as '*out' by the caller
+may not be useable when the function returns (either error or
+success).  If the
 .B '*out'
 pointer is null, the 
 .B unac_string 
@@ -149,12 +153,12 @@ The return value of
 .B unac_string
 is 0 on success and -1 on error, in which case
 the errno variable is set to the corresponding error code. See 
-ERROR section below for more information, the
+the ERROR section below for more information. The
 .I iconv(3)
 manual page may also help.
 
 .TP
-int unac_string_utf16(const char* in, int in_length, char** out, int* out_length)
+.B int unac_string_utf16(const char* in, int in_length, char** out, int* out_length)
 
 Has the same effect as
 .B unac_string("UTF-16", in, in_length, out, out_length).
@@ -166,7 +170,7 @@ function it is more efficient because no charset conversion of the
 input string (from and to UTF-16) is necessary.
 
 .TP
-unac_char_utf16(const unsigned short c, unsigned short* p, int l)
+.B unac_char_utf16(const unsigned short c, unsigned short* p, int l)
 
 .B Warning: this is a macro, each argument may be evaluated more than once.
 Returns the unaccented equivalent of the UTF-16 character
@@ -197,7 +201,7 @@ unac_debug_callback with anything but UNAC_DEBUG_NONE is not
 thread safe.
 
 .TP
-void unac_debug_callback(int level, unac_debug_print_t function, void* data)
+.B void unac_debug_callback(int level, unac_debug_print_t function, void* data)
 
 Set the debug level and define a printing function callback.
 The 
@@ -209,8 +213,8 @@ presumably to print them to the user.
 The
 .B 'data'
 is an opaque pointer that is passed along to
-.B function, should it
-need to manage a persistent context.
+.B function,
+should it need to manage a persistent context.
 
 The prototype of
 .B 'function'
@@ -277,8 +281,8 @@ The
 .I unac
 library uses the Unicode database to map accented letters to their unaccented
 equivalent. Mapping tables are generated from the 
-.I UnicodeData-3.2.0.txt
-file (as found at http://www.unicode.org/Public/3.2-Update/) by the 
+.I UnicodeData-4.0.0.txt
+file (as found at http://www.unicode.org/Public/4.0-Update/) by the 
 .I builder
 perl script. The
 .I builder
@@ -292,7 +296,19 @@ string in the
 .I unac.[ch]
 files allows to spot the various parts handled by the builder script.
 
-The library data occupies 25KB where a simple minded table would
+Some desirable decompositions may not be included in the UnicodeData
+file, such as AE. To complement the standard decompositions for the
+purpose of the unac library, the 
+.I unaccent-local-map.perl
+script is used. It maps character names (such as 
+.B LATIN SMALL LETTER AE)
+to an array of character names into which it will be decomposed.
+This script is used by the 
+.I builder 
+script and has precendence over decomposition rules defined in the
+Unicode data file.
+
+The library data occupies 30KB where a simple minded table would
 occupy around 512Kbytes. The idea used to compress the tables is that
 many Unicode characters do not have unaccented equivalent.  Instead of
 relying on a table mapping each Unicode character to the corresponding
@@ -348,12 +364,44 @@ applying a
 .I compatibility decomposition 
 and then stripping all characters that belong to the 
 .I mark
-category. For a precise definition see the Unicode-3.2 normalization
-forms at http://www.unicode.org/unicode/reports/tr28/.
+category. For a precise definition see the Unicode-4.0 normalization
+forms at http://www.unicode.org/unicode/reports/tr15/.
 
 All original Unicode data files were taken from
-http://www.unicode.org/Public and prepended with the 
+http://www.unicode.org/Public and are subject to the 
 .B UCD Terms of Use.
+
+http://www.unicode.org/Public/4.0-Update/UCD-4.0.0.html#UCD_Terms
+
+.B Disclaimer
+
+The Unicode Character Database is provided as is by Unicode,
+Inc. No claims are made as to fitness for any particular purpose. No
+warranties of any kind are expressed or implied. The recipient agrees
+to determine applicability of information provided. If this file has
+been purchased on magnetic or optical media from Unicode, Inc., the
+sole remedy for any claim will be exchange of defective media within
+90 days of receipt.
+
+This disclaimer is applicable for all other data files
+accompanying the Unicode Character Database, some of which have been
+compiled by the Unicode Consortium, and some of which have been
+supplied by other sources.
+
+.B Limitations on Rights to Redistribute This Data
+
+Recipient is granted the right to make copies in any form for
+internal distribution and to freely use the information supplied in
+the creation of products supporting the UnicodeTM Standard. The files
+in the Unicode Character Database can be redistributed to third
+parties or other organizations (whether for profit or not) as long as
+this notice and the disclaimer notice are retained. Information can be
+extracted from these files and used in documentation or programs, as
+long as there is an accompanying notice indicating the source.
+
+The file Unihan.txt contains older and inconsistent Terms of
+Use. That language is overridden by these terms.
+
 
 .SH BUGS
 The input string must not contain partially formed characters, there is
@@ -365,10 +413,13 @@ Unicode may contain bugs in the decomposition of characters. When
 you suspect such a bug on a given string, add a test case with the
 faulty string in the
 .B t_unac.in
-test script in the source distribution and run
-make check. It will describe, in a very verbose way, how the string was 
-unaccented. You may then fix the UnicodeData-3.2.0.txt file and
-run make check again to make sure the problem is solved. Please
+test script (you will find it in the source distribution) and run
+.I make check.
+It will describe, in a very verbose way, how the string was 
+unaccented. You may then fix the UnicodeData-4.0.0.txt file and
+run
+.I make check
+again to make sure the problem is solved. Please
 send such fixes to the author and to the Unicode consortium.
 
 .SH SEE ALSO

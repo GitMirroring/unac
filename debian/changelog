@@ -1,3 +1,16 @@
+unac (1.8.0-1) unstable; urgency=low
+
+  * New upstream version
+
+  * Switch to 3.6.1 standards
+  
+  * changelog / control files changed to UTF-8
+  
+  * Patched unactest1.c to fix multiline error when building with GCC 3.3
+    Thanks Jakob Hilmer. (Closes: #195060). and Alberto Gonzalez Iniesta <agi@agi.as>.
+  
+ -- Loic Dachary (OuoU) <loic@debian.org>  Sat, 16 Oct 2004 17:43:44 +0200
+
 unac (1.7.0-1) unstable; urgency=low
 
   * rules bugous install using prefix= instead of DESTDIR
@@ -31,25 +44,25 @@ unac (1.4.0-1) unstable; urgency=low
   * Add Build-Deps
   * Remove dh_suidregister
 
- -- Rémi Perrot <remi.perrot@torrep.org>  Sun, 11 Feb 2001 00:17:48 +0100
+ -- RÃ©mi Perrot <remi.perrot@torrep.org>  Sun, 11 Feb 2001 00:17:48 +0100
 
 unac (1.3.0-1) unstable; urgency=low
 
   * New upstream version
 
- -- Rémi Perrot <remi.perrot@mail.dotcom.fr>  Fri, 12 Jan 2001 07:27:26 +0100
+ -- RÃ©mi Perrot <remi.perrot@mail.dotcom.fr>  Fri, 12 Jan 2001 07:27:26 +0100
 
 unac (1.2.0-1) unstable; urgency=low
 
   * New upstream version
 
- -- Rémi Perrot <remi.perrot@mail.dotcom.fr>  Sat, 23 Dec 2000 18:49:45 +0100
+ -- RÃ©mi Perrot <remi.perrot@mail.dotcom.fr>  Sat, 23 Dec 2000 18:49:45 +0100
 
 unac (1.1.0-3) unstable; urgency=low
 
   * Rebuild from sourcefore CVS repository 
 
- -- Rémi Perrot <remi.perrot@mail.dotcom.fr>  Sat, 14 Oct 2000 17:53:38 +0200
+ -- RÃ©mi Perrot <remi.perrot@mail.dotcom.fr>  Sat, 14 Oct 2000 17:53:38 +0200
 
 unac (1.1.0-2) unstable; urgency=low
 
@@ -61,11 +74,11 @@ unac (1.1.0-2) unstable; urgency=low
   * Change Makefile.am to have shared lib versionning
   * Add ./usr/lib/libunac-1.1.0.so -> libunac-1.1.0.so.1.0.0 link
 
- -- Rémi Perrot <remi.perrot@mail.dotcom.fr>  Sun,  1 Oct 2000 01:17:20 +0200
+ -- RÃ©mi Perrot <remi.perrot@mail.dotcom.fr>  Sun,  1 Oct 2000 01:17:20 +0200
 
 unac (1.1.0-1) unstable; urgency=low
 
   * new upstream version
 
- -- Rémi Perrot <remi.perrot@mail.dotcom.fr>  Sat, 30 Sep 2000 00:36:03 +0200
+ -- RÃ©mi Perrot <remi.perrot@mail.dotcom.fr>  Sat, 30 Sep 2000 00:36:03 +0200
 

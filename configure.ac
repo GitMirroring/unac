@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2000, 2001, 2002 Loic Dachary <loic@senga.org>
+# Copyright (C) 2000, 2001, 2002, 2003 Loic Dachary <loic@senga.org>
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -24,7 +24,7 @@ AC_SUBST(MINOR_VERSION)
 MICRO_VERSION=[`expr $VERSION : '[0-9][0-9]*\.[0-9][0-9]*\.\([0-9][0-9]*\)'`]
 AC_SUBST(MICRO_VERSION)
 AM_INIT_AUTOMAKE([unac], $VERSION, nosubst)
-AC_PREREQ(2.13)
+AC_PREREQ(2.50)
 
 AM_CONFIG_HEADER(config.h)
 
@@ -33,7 +33,7 @@ AC_PROG_MAKE_SET
 dnl
 dnl Unicode version used by unac, as published at http://www.unicode.org/Public/
 dnl
-UNICODE_VERSION=3.2.0
+UNICODE_VERSION=4.0.0
 AC_SUBST(UNICODE_VERSION)
 
 AC_PROG_CC
@@ -52,11 +52,14 @@ AM_ICONV
 AC_CHECK_FUNCS(iconv_open,,AC_MSG_ERROR([
 iconv_open not found try to install replacement from
 http://www.gnu.org/software/libiconv/
-ftp://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.8.tar.gz]))
+ftp://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.9.1.tar.gz]))
 
 AC_CHECK_FUNCS(vsnprintf)
 
 AC_LIBSOURCES(getopt.c)
 AC_CHECK_FUNCS(getopt_long,,[AC_LIBOBJ(getopt)])
 
-AC_OUTPUT(Makefile unac.pc unac.spec t_unac builder, chmod +x t_unac)
+AC_CONFIG_FILES([builder], [chmod +x builder])
+AC_CONFIG_FILES([t_unac], [chmod +x t_unac])
+AC_CONFIG_FILES([Makefile unac.pc unac.spec])
+AC_OUTPUT

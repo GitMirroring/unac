@@ -1,3 +1,55 @@
+Sat Oct 16 17:16:06 2004  Loic Dachary  <loic@gnu.org>
+
+	* release 1.8.0
+	
+	* unactest1.c: patch with NMU fix
+
+Mon Oct 13 12:16:07 2003  Loic Dachary  <loic@gnu.org>
+
+	* unac.3: document unaccent-local-map.perl decomposition
+	  mapping.
+
+	* builder.in: add local decomposition mapping support for 
+	  cases where UnicodeData does not help.
+
+	* builder.in: if the character name contains WITH, try to
+	  find a character whose name is without the WITH.
+
+	* README: update term of use unicode-4.0
+
+Tue Mar 04 18:37:16 2003  Loic Dachary  <loic@gnu.org>
+
+	* unac.h: fix incorrect comments.
+
+	* unac.3: proofread english and fix a few minor
+	  mistakes.
+
+Mon Mar 03 09:18:39 2003  Loic Dachary  <loic@gnu.org>
+
+	* configure.ac: PREREQ is 2.50 instead of 2.13
+
+	* acinclude.m4: remove unused MANDATORY_* macros
+
+	* autogen.sh: kill autodetection of autoconf series that was
+	  flawed and comment to suggest manual modification.
+
+	* unaccent.c, unactest.c, unactest1.c: run valgrind on all
+	  tests and found no leaks or errors.
+	
+	* unaccent.c: missing space at end of message
+
+	* unactest1.c: newline termination in string
+
+	* *: Update copyright information
+
+Mon Sep 09 10:53:28 2002  Loic Dachary <loic@gnu.org>
+
+	* unac.3: fix fontification problem
+
+Tue Sep 03 11:42:05 2002  Loic Dachary <loic@gnu.org>
+
+	* autogen.sh: autogen recognize Debian and RedHat
+
 Mon Sep 02 12:37:45 2002  Loic Dachary <loic@gnu.org>
 
 	* release 1.7.0

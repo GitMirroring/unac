@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2000, 2001, 2002 Loic Dachary <loic@senga.org>
+# Copyright (C) 2000, 2001, 2002, 2003 Loic Dachary <loic@senga.org>
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -65,14 +65,13 @@ unactest1_LDADD = libunac.la
 # Packaging
 #
 
-MAINTAINERCLEANFILES = $(DISTCLEANFILES)
-
-DISTCLEANFILES = config.log config.status
+MAINTAINERCLEANFILES = Makefile.in aclocal.m4 config.guess config.sub configure \
+	depcomp install-sh ltmain.sh missing mkinstalldirs stamp-h
 
 UNICODEDATA = UnicodeData-$(UNICODE_VERSION).txt
 
 EXTRA_DIST = builder.in $(UNICODEDATA) .version t_unac.in \
-	unaccent.1 unac.3
+	unaccent.1 unac.3 unaccent-local-map.perl
 
 pkgconfigdir = ${libdir}/pkgconfig
 pkgconfig_DATA = unac.pc
@@ -81,7 +80,8 @@ pkgconfig_DATA = unac.pc
 # Build source and binary rpms. As of rpm-3.0, the ~/.rpmmacros
 # must contain the following line:
 # %_topdir /home/loic/local/rpm
-# and that /home/loic/local/rpm contains the directory SOURCES, BUILD etc.
+# and that /home/loic/local/rpm contains the directories
+# SOURCES BUILD SRPMS RPMS/i386 SPECS
 #
 VERSION = $(MAJOR_VERSION).$(MINOR_VERSION).$(MICRO_VERSION)
 
