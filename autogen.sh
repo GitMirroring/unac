@@ -14,5 +14,5 @@ aclocal=aclocal
 libtoolize --copy --force
 $aclocal
 $autoheader
-$automake --gnu --add-missing --force-missing
+$automake --gnu --add-missing --force-missing --copy
 $autoconf

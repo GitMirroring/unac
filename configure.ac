@@ -52,11 +52,14 @@ AM_ICONV
 AC_CHECK_FUNCS(iconv_open,,AC_MSG_ERROR([
 iconv_open not found try to install replacement from
 http://www.gnu.org/software/libiconv/
-ftp://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.8.tar.gz]))
+ftp://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.9.1.tar.gz]))
 
 AC_CHECK_FUNCS(vsnprintf)
 
 AC_LIBSOURCES(getopt.c)
 AC_CHECK_FUNCS(getopt_long,,[AC_LIBOBJ(getopt)])
 
-AC_OUTPUT(Makefile unac.pc unac.spec t_unac builder, chmod +x t_unac)
+AC_CONFIG_FILES([builder], [chmod +x builder])
+AC_CONFIG_FILES([t_unac], [chmod +x t_unac])
+AC_CONFIG_FILES([Makefile unac.pc unac.spec])
+AC_OUTPUT

@@ -34,6 +34,7 @@ sub main {
     my($verbose);
     my($source);
     my($reference);
+    my($srcdir) = $ENV{'srcdir'} || '.';
 
     GetOptions("verbose+" => \$verbose,
 	       "database=s" => \$base,
@@ -93,7 +94,7 @@ sub main {
     close(FILE);
 
     my($from, $to);
-    require "./unaccent-local-map.perl";
+    require "$srcdir/unaccent-local-map.perl";
     while(($from, $to) = each(%::localmap)) {
 	if(!exists($name2value{$from})) {
 	    print STDERR "unaccent-local-map.perl: $from is not a known character name in $base\n";

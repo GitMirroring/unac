@@ -65,9 +65,8 @@ unactest1_LDADD = libunac.la
 # Packaging
 #
 
-MAINTAINERCLEANFILES = $(DISTCLEANFILES)
-
-DISTCLEANFILES = config.log config.status
+MAINTAINERCLEANFILES = Makefile.in aclocal.m4 config.guess config.sub configure \
+	depcomp install-sh ltmain.sh missing mkinstalldirs stamp-h
 
 UNICODEDATA = UnicodeData-$(UNICODE_VERSION).txt
 

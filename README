@@ -1,4 +1,4 @@
-$Header: /sources/unac/unac/README,v 1.6 2003/10/13 10:24:20 loic Exp $
+$Header: /sources/unac/unac/README,v 1.7 2004/10/16 15:26:11 loic Exp $
 
 What is it ?
 ------------
@@ -56,10 +56,9 @@ The main distribution site is http://www.senga.org/unac/.
 
 What is the license ?
 ---------------------
-unac is distributed under the GNU GPL, as found at 
-http://www.gnu.org/licenses/gpl.txt. Unicode data files are
-under the following license, which is compatible with the 
-GNU GPL:
+unac is distributed under the GNU GPL, as found at
+http://www.gnu.org/licenses/gpl.txt. Unicode data files are under the
+following license, which I beleive to be compatible with the GNU GPL:
 
 http://www.unicode.org/Public/4.0-Update/UCD-4.0.0.html#UCD_Terms
 UCD Terms of Use

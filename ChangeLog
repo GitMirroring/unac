@@ -1,3 +1,9 @@
+Sat Oct 16 17:16:06 2004  Loic Dachary  <loic@gnu.org>
+
+	* release 1.8.0
+	
+	* unactest1.c: patch with NMU fix
+
 Mon Oct 13 12:16:07 2003  Loic Dachary  <loic@gnu.org>
 
 	* unac.3: document unaccent-local-map.perl decomposition
