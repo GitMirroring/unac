@@ -57,6 +57,11 @@ extern "C" {
   }
 
 /*
+ * Return unac version number.
+ */
+const char* unac_version(void);
+
+/*
  * Return the unaccented equivalent of the UTF-16 string <in> of length
  * <in_length> in the pointer <out>. The length of the UTF-16 string returned
  * in <out> is stored in <out_length>. If the pointer *out is null, a new

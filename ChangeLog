@@ -1,3 +1,23 @@
+Sun Jan 14 19:05:31 2001  Loic Dachary  <loic@senga.org>
+
+	* release 1.4.0
+
+Fri Jan 12 19:00:07 2001  Loic Dachary  <loic@senga.org>
+
+	* unac.h: Add function unac_version.
+
+	* unaccent.c (main): Add version number in usage.
+
+	* unactest1.c: check unac_string error code, add test
+	  for 1/4 ISO-8859-1 char.
+
+	* unac.c (convert): Transparently convert EILSEQ characters
+	  to SPACE. Some characters may be decomposed with characters
+	  that cannot be mapped back to the original charset. For 
+	  instance the 1/4 ISO-8859-1 char is mapped to 
+	  ONE, FRACTION SLASH, FOUR and the FRACTION SLASH cannot
+	  be mapped back to ISO-8859-1. 
+
 Sat Jan 06 15:12:44 2001  Loic Dachary  <loic@senga.org>
 
 	* release 1.3.0

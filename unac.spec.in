@@ -10,7 +10,7 @@ Prefix: %{_prefix}
 BuildRoot: %{_tmppath}/%{name}-root
 
 %description
-unac is a C library and command that removes accents from a string.
+unac is a C library and command that remove accents from a string.
 For instance the string été will become ete.  It provides a command
 line interface that removes accents from a string given in argument
 (unaccent command). In the library function and the command, the
@@ -39,7 +39,7 @@ rm -rf ${RPM_BUILD_ROOT}
 
 %files
 %defattr(-,root,root)
-%doc ChangeLog
+%doc ChangeLog README
 %{_bindir}/*
 %{_libdir}/*
 %{_includedir}/*

@@ -32,6 +32,7 @@ int main(int argc, char** argv) {
 
   if(argc < 2 || argc > 4) {
     fprintf(stderr, "usage: unaccent <charset> [<string>] [<expected>]\n\
+\tVersion "UNAC_VERSION"\n\
 \tRead input from stdin and remove accents from each line.\n\
 \tIf <string> is provided, remove accents from <string> knowing\n\
 \tthat <string> is encoded using <charset>. If <expected> is provided, \n\

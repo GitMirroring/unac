@@ -21,6 +21,8 @@ EXTRA_DIST = builder UnicodeData-3.0.1.txt .version t_unac.in \
 
 man_MANS = unaccent.1 unac.3
 
+INCLUDES = -DUNAC_VERSION=\"$(VERSION)\"
+
 noinst_PROGRAMS = unactest unactest1
 
 unactest_SOURCES = unactest.c
