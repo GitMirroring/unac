@@ -1,0 +1,207 @@
+'''
+''' Copyright (C) 2000 Loic Dachary
+'''
+''' This program is free software; you can redistribute it and/or modify
+''' it under the terms of the GNU General Public License as published by
+''' the Free Software Foundation; either version 2 of the License, or
+''' (at your option) any later version.
+'''
+''' This program is distributed in the hope that it will be useful,
+''' but WITHOUT ANY WARRANTY; without even the implied warranty of
+''' MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+''' GNU General Public License for more details.
+'''
+''' You should have received a copy of the GNU General Public License
+''' along with this program; if not, write to the Free Software
+''' Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
+'''
+.TH unac 3 local
+.SH NAME
+unac \- remove accents from string or character
+
+.SH SYNOPSIS
+.nf
+.ft CW
+#include <unac.h>
+
+int unac_string(const char* charset,
+		const char* in, int in_length,
+		char** out, int* out_length);
+
+unsigned short c = UTF16_A_GRAVE;
+unsigned short* unaccented;
+int length;
+unac_char_utf16(c, unaccented, length);
+
+int unac_string_utf16(const char* in, int in_length,
+		char** out, int* out_length);
+
+.ft R
+.fi
+
+.SH DESCRIPTION
+.I unac
+is a C library that remove accents from a string or character.
+.B unac_string
+converts the input string from the specified charset to UTF-16 and call
+.B unac_string_utf16
+to return the unaccented equivalent. The conversion from and to UTF-16 is
+done with 
+.I iconv(3).
+.B unac_char_utf16
+is a macro that efficiently returns a pointer to the unaccented equivalent
+of any UTF-16 character. An UTF-16 character such as 
+.B fi
+will be expanded in two characters
+.B f
+and
+.B i.
+.B unac_string_utf16
+repeatidly applies the 
+.B unac_char_utf16
+function on each character of an UTF-16 string.
+
+The 
+.I unac
+library uses the Unicode database to map accented letters to their unaccented
+equivalent. Mapping tables are generated from the 
+.I UnicodeData-3.0.1.txt
+file by the 
+.I builder
+perl script. Those tables are inserted in the 
+.I unac.h
+and
+.I unac.c
+files, replacing the existing ones. Instead of one simple table mapping
+each Unicode character value to the sequence of unaccented characters, 
+three tables are used in order to reduce the space used. The library
+occupies less than 25Kbytes where a unique table would occupy around
+512Kbytes. The idea used to compress the tables is that many Unicode 
+characters do not have unaccented equivalent. The Unicode charset is
+divided in 32 entries blocks and each block is stored sperately. An
+index is used to map a given block number to a block variable containing
+data for the unaccentuation mapping. As many blocks only contain zero,
+they all point to the same variable therefore reducing the space used.
+Beside this simple optimization, a table listing the actual position
+of the unaccented replacement within a block is necessary because they
+are not of fixed length. Some characters such as the ligature 
+.B fi
+will
+be replaced by two characters 
+.B f
+and
+.B i.
+The unaccented equivalent of an UTF-16 character is calculated by
+applying a 
+.I compatibility decomposition 
+and then stripping all characters that belong to the 
+.I mark
+category. For a precise definition see the Unicode-3.0 normalization
+forms at http://www.unicode.org/unicode/reports/tr15/.
+
+.SH FUNCTIONS
+
+.TP
+.B int unac_string(const char* charset, const char* in, int in_length, char** out, int* out_length)
+
+Return the unaccented equivalent of the string
+.B in
+of length
+.B in_length.
+The returned string is stored in the pointer pointed by the
+.B out
+argument and the length of the string is stored in the integer pointed by
+the
+.B out_length 
+argument. 
+If the 
+.B *out 
+pointer is not null, it must point to an area allocated by
+.I malloc(3)
+and the length of the array must be specified in the 
+.B *out_length
+argument. Both arguments 
+.B *out
+and
+.B *out_length 
+will be replaced by return values before the function returns. The
+.B *out 
+may be reallocated by the function and the caller must not assume that
+the value remains the same.
+If the
+.B *out
+pointer is null, the 
+.B unac_string 
+function allocates a new area using 
+.I malloc(3).
+It is the responsibility of the caller to deallocate the area returned
+in the
+.B *out 
+pointer.
+
+The return value is 0 on success and -1 on error, in which case
+the errno variable is set to the corresponding error code.
+
+.TP
+int unac_string_utf16(const char* in, int in_length, char** out, int* out_length)
+
+Alias of
+.B unac_string("UTF-16", in, in_length, out, out_length).
+Since the 
+.B unac_string_utf16 
+is the backend function of 
+.B unac_string
+it is more efficient because no conversion of the input string is necessary.
+
+.TP
+void unac_char_utf16(const unsigned short c, unsigned short* p, unsigned short l)
+
+.B Warning: this is a macro, each argument will be evaluated many times.
+Return the unaccented equivalent of the UTF-16 character
+.B c
+in the pointer
+.B p. 
+The length of the unsigned short array pointed by
+.B p
+is returned in the 
+.B l
+argument.
+
+.B 
+.SH EXAMPLES
+Convert the 
+.B été
+string into
+.B ete.
+.nf
+.ft CW
+char* out = 0;
+int out_length = 0;
+unac_string("ISO-8859-1", "été", 3, &out, &out_length);
+.ft R
+.fi
+
+.SH BUGS
+The input string must not contain partially formed characters, there is
+no support for this case.
+
+UTF-16 surrogates are not handled.
+
+.SH SEE ALSO
+unaccent(1), iconv(3)
+.nf
+.ft CW
+http://www.unicode.org/
+http://www.sourceforge.net/projects/ustring/
+http://www.alphaworks.ibm.com/tech/icu/
+http://www.gnu.org/manual/glibc-2.0.6/libc.html
+.ft R
+.fi
+
+.SH AUTHOR
+Loic Dachary loic@senga.org
+.nf
+.ft CW
+http://www.sourceforge.net/projects/unac/
+.ft R
+.fi

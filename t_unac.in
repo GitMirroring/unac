@@ -1,0 +1,19 @@
+#!@SH@
+
+@PERL@ $srcdir/builder -reference -database $srcdir/UnicodeData-3.0.1.txt > unac.reference
+
+if ./unactest | diff -b - unac.reference
+then
+	:
+else
+	echo "unactest | diff - unac.reference must not show any difference" >&2
+	exit 1
+fi
+
+if ./unaccent iso-8859-1 été ete > /dev/null
+then
+	:
+else
+	echo "unaccent iso-8859-1 été ete failed" >&2
+	exit 1
+fi
