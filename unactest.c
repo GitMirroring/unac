@@ -57,7 +57,7 @@ int main() {
       exit(1);
     }
     if(memcmp("ete", out, out_length)) {
-      fprintf(stderr, "out == %.*s instead of ete\n", out_length, out);
+      fprintf(stderr, "out == %.*s instead of ete\n", (int)out_length, out);
       exit(1);
     }
   }
