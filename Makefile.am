@@ -81,7 +81,8 @@ pkgconfig_DATA = unac.pc
 # Build source and binary rpms. As of rpm-3.0, the ~/.rpmmacros
 # must contain the following line:
 # %_topdir /home/loic/local/rpm
-# and that /home/loic/local/rpm contains the directory SOURCES, BUILD etc.
+# and that /home/loic/local/rpm contains the directories
+# SOURCES BUILD SRPMS RPMS/i386 SPECS
 #
 VERSION = $(MAJOR_VERSION).$(MINOR_VERSION).$(MICRO_VERSION)
 

@@ -47,7 +47,7 @@ cd unac-X.X.X
 #
 # See which files have been removed from the upstream
 #
-diff --exclude=CVS  --exclude='.#*' --brief -r . ../unac 
+diff --exclude=CVS  --exclude='.#*' --exclude='*~' --exclude='*.rpm' --exclude='*.gz' --brief -r . ../unac 
 #
 # Remove the files manualy by 
 # cvs delete -f file
@@ -72,7 +72,7 @@ debchange --newversion X.X.X-1 "New upstream version"
 debuild -uc -us -i'CVS|\.#|.cvsignore'
 #
 # Upload to debian or (if not debian dev) upload to ftp space and ring
-# the bell of the debian developer (igenibel@debian.org or check
+# the bell of the debian developer (loic@debian.org or check
 # http://packages.debian.org/unstable/devel/libunac-dev.html to get
 # the name of the current debian developer)
 #
@@ -89,7 +89,7 @@ Package building
 Make sure $HOME/local exists.
 
 For savannah users:
-CVS_RSH=ssh CVSROOT=login@subversions.gnu.org:/cvsroot/unac cvs-buildpackage -W$HOME/local/ports/tmp -Munac -Punac -VX.X.X-X -rfakeroot
+CVS_RSH=ssh CVSROOT=subversions.gnu.org:/cvsroot/unac cvs-buildpackage -W$HOME/local/ports/tmp -Munac -Punac -VX.X.X-X -rfakeroot
 
 For anonymous users:
 % export CVSROOT=:pserver:anoncvs@subversions.gnu.org:/cvsroot/unac
@@ -99,7 +99,7 @@ For anonymous users:
 
 The resulting debian distribution is made of 2 debian packages (*.deb),
 a .diff file that shows the differences between the debian CVS branch and
-the main branch, a .dsc file, a .changes file. All are in $HOME/local.
+the main branch, a .dsc file, a .changes file. All are in $HOME/local/ports/tmp.
 The .deb and .diff files must be distributed all together, the .dsc and
 .changes must be published on the debian page 
 (see http://www.genibel.org/debian for examples of Debian packages files).
