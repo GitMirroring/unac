@@ -1,3 +1,12 @@
+Wed Dec 20 12:58:14 2000  Loic Dachary  <loic@senga.org>
+
+	* unac.{c,h} (unac_string_*): length arguments must be
+	  of type size_t to conform to the single unix specification.
+
+	* unac.c (unac_string): Helios De Creisquer (creis@zehc.net)
+	  reported a bug related to endianness under RedHat-7.0. 
+	  Now always use UTF-16BE.
+
 Mon Oct 16 11:06:14 2000  Loic Dachary  <loic@senga.org>
 
 	* README.debian: Added to capture the debian packaging knowledge
