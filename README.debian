@@ -3,15 +3,15 @@ Debian package building instructions
 CVS Tree
 --------
 
-The debian related files and packaging is in the debian_potato branch
+The debian related files and packaging are in the debian_potato branch
 of the CVS tree. When a debian package is released the complete source
 tree of the corresponding unac release is merged into the debian_potato
 branch and tagged. For instance:
 
 unac-1-1-0 was merged and tagged debian_version_1_1_0-3
 
-In addition a debian specific tag must be added to the regular tag. It
-has the following form:
+In addition a debian specific tag must be added to the regular version
+tag of the main branch. It has the following form:
 
 unac-1-1-0 must be tagged upstream_version_1_1_0
 

@@ -21,14 +21,19 @@ EXTRA_DIST = builder UnicodeData-3.0.1.txt .version t_unac.in \
 
 man_MANS = unaccent.1 unac.3
 
-noinst_PROGRAMS = unactest
-
-bin_PROGRAMS = unaccent
+noinst_PROGRAMS = unactest unactest1
 
 unactest_SOURCES = unactest.c
 unactest_DEPENDENCIES = libunac.la
 unactest_LDFLAGS = $(PROFILING)
 unactest_LDADD = libunac.la
+
+unactest1_SOURCES = unactest1.c
+unactest1_DEPENDENCIES = libunac.la
+unactest1_LDFLAGS = $(PROFILING)
+unactest1_LDADD = libunac.la
+
+bin_PROGRAMS = unaccent
 
 unaccent_SOURCES = unaccent.c
 unaccent_DEPENDENCIES = libunac.la

@@ -65,7 +65,7 @@ The endianess of the UTF-16 strings manipulated by
 .I unac
 must always be big endian. When using 
 .I iconv(3) 
-to translate strings, one must use UTF-16BE instead of UTF-16 to ensure
+to translate strings, one should use UTF-16BE instead of UTF-16 to ensure
 that it is big endian (BE).
 For more information check RFC2781 (http://www.faqs.org/rfcs/rfc2781.html).
 
@@ -148,7 +148,8 @@ in the
 pointer.
 
 The return value is 0 on success and -1 on error, in which case
-the errno variable is set to the corresponding error code.
+the errno variable is set to the corresponding error code. See 
+iconv(3) for the meaning of the error codes.
 
 .TP
 int unac_string_utf16(const char* in, int in_length, char** out, int* out_length)

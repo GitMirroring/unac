@@ -98,14 +98,19 @@ EXTRA_DIST = builder UnicodeData-3.0.1.txt .version t_unac.in 	unaccent.1 unac.3
 
 man_MANS = unaccent.1 unac.3
 
-noinst_PROGRAMS = unactest
-
-bin_PROGRAMS = unaccent
+noinst_PROGRAMS = unactest unactest1
 
 unactest_SOURCES = unactest.c
 unactest_DEPENDENCIES = libunac.la
 unactest_LDFLAGS = $(PROFILING)
 unactest_LDADD = libunac.la
+
+unactest1_SOURCES = unactest1.c
+unactest1_DEPENDENCIES = libunac.la
+unactest1_LDFLAGS = $(PROFILING)
+unactest1_LDADD = libunac.la
+
+bin_PROGRAMS = unaccent
 
 unaccent_SOURCES = unaccent.c
 unaccent_DEPENDENCIES = libunac.la
@@ -146,6 +151,7 @@ PROGRAMS =  $(bin_PROGRAMS) $(noinst_PROGRAMS)
 
 unaccent_OBJECTS =  unaccent.o
 unactest_OBJECTS =  unactest.o
+unactest1_OBJECTS =  unactest1.o
 CFLAGS = @CFLAGS@
 COMPILE = $(CC) $(DEFS) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS)
 LTCOMPILE = $(LIBTOOL) --mode=compile $(CC) $(DEFS) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS)
@@ -168,9 +174,10 @@ DISTFILES = $(DIST_COMMON) $(SOURCES) $(HEADERS) $(TEXINFOS) $(EXTRA_DIST)
 
 TAR = tar
 GZIP_ENV = --best
-DEP_FILES =  .deps/unac.P .deps/unaccent.P .deps/unactest.P
-SOURCES = $(libunac_la_SOURCES) $(unaccent_SOURCES) $(unactest_SOURCES)
-OBJECTS = $(libunac_la_OBJECTS) $(unaccent_OBJECTS) $(unactest_OBJECTS)
+DEP_FILES =  .deps/unac.P .deps/unaccent.P .deps/unactest.P \
+.deps/unactest1.P
+SOURCES = $(libunac_la_SOURCES) $(unaccent_SOURCES) $(unactest_SOURCES) $(unactest1_SOURCES)
+OBJECTS = $(libunac_la_OBJECTS) $(unaccent_OBJECTS) $(unactest_OBJECTS) $(unactest1_OBJECTS)
 
 all: all-redirect
 .SUFFIXES:
@@ -323,6 +330,10 @@ unaccent: $(unaccent_OBJECTS) $(unaccent_DEPENDENCIES)
 unactest: $(unactest_OBJECTS) $(unactest_DEPENDENCIES)
 	@rm -f unactest
 	$(LINK) $(unactest_LDFLAGS) $(unactest_OBJECTS) $(unactest_LDADD) $(LIBS)
+
+unactest1: $(unactest1_OBJECTS) $(unactest1_DEPENDENCIES)
+	@rm -f unactest1
+	$(LINK) $(unactest1_LDFLAGS) $(unactest1_OBJECTS) $(unactest1_LDADD) $(LIBS)
 
 install-man1:
 	$(mkinstalldirs) $(DESTDIR)$(man1dir)
