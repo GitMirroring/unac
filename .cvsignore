@@ -17,3 +17,4 @@ unac.reference
 *.rpm
 *.tar.gz
 *.deb
+unac.spec
