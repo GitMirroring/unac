@@ -1,10 +1,15 @@
+Mon Oct 16 11:06:14 2000  Loic Dachary  <loic@senga.org>
+
+	* README.debian: Added to capture the debian packaging knowledge
+	  from Rémi Perrot <remi_perrot@users.sourceforge.net>.
+
 Wed Oct 11 13:16:59 2000  Loic Dachary  <loic@senga.org>
 
 	* debian: remove debian dir, replace by unac_1.1.0-2.diff.gz that
 	  appears in the CVS tree for archival but will never be distributed.
 	  Debian specific stuff must not show in the sources so that debian
 	  team may produce various diffs according to the debian distribution
-	  and do not depend on the author. Thanks to Remy Perrot for making
+	  and do not depend on the author. Thanks to Remi Perrot for making
 	  this point clear.
 
 Sun Oct 01 11:56:35 2000  Loic Dachary  <loic@senga.org>
@@ -14,7 +19,7 @@ Sun Oct 01 11:56:35 2000  Loic Dachary  <loic@senga.org>
 Sat Sep 30 11:48:35 2000  Loic Dachary  <loic@senga.org>
 
 	* debian: debian packaging specifications contributed by
-	  Rémi Perrot <remi.perrot@mail.dotcom.fr>
+	  Rémi Perrot <remi_perrot@users.sourceforge.net>
 
 Thu Sep 28 21:19:48 2000  Loic Dachary  <loic@senga.org>
 
