@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2000, 2001 Loic Dachary
+# Copyright (C) 2000, 2001, 2002 Loic Dachary <loic@senga.org>
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -16,7 +16,9 @@
 # Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
 #
 
-EXTRA_DIST = builder UnicodeData-3.0.1.txt .version t_unac.in \
+UNICODEDATA = UnicodeData-$(UNICODE_VERSION).txt
+
+EXTRA_DIST = builder.in $(UNICODEDATA) .version t_unac.in \
 	unaccent.1 unac.3
 
 man_MANS = unaccent.1 unac.3
@@ -55,8 +57,8 @@ TESTS = t_unac
 clean-local:
 	rm -f unac.reference
 
-unac.c: UnicodeData-3.0.1.txt builder
-	$(PERL) builder -source
+unac.c: $(UNICODEDATA) builder.in
+	$(PERL) builder -source -database=$(srcdir)/$(UNICODEDATA)
 
 #
 # Build source and binary rpms. As of rpm-3.0, the ~/.rpmmacros

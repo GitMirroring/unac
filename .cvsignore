@@ -18,3 +18,6 @@ unac.reference
 *.tar.gz
 *.deb
 unac.spec
+autom4te.cache
+depcomp
+stamp-h1

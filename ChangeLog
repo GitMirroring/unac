@@ -1,3 +1,11 @@
+Wed Jul 03 07:30:36 2002  Loic Dachary <loic@gnu.org>
+
+	* configure.in, README: update libiconv URLs
+
+	* Makefile.am: update to Unicode-3.2.0
+
+	* acinclude.m4: autoconf archive updates
+
 Thu Jul 19 10:26:24 2001  Loic Dachary <loic@gnu.org>
 
 	* release 1.5.0

@@ -2,8 +2,8 @@ dnl
 dnl Local autoconf definitions. Try to follow the guidelines of the autoconf
 dnl macro repository so that integration in the repository is easy.
 dnl To submit a macro to the repository send the macro (one macro per mail)
-dnl to Peter Simons <simons@cys.de>.
-dnl The repository itself is at http://research.cys.de/autoconf-archive/
+dnl to Peter Simons <simons@cryp.to>.
+dnl The repository itself is at httphttp://savannah.gnu.org/projects/ac-archive/
 dnl
 
 dnl @synopsis AC_MANDATORY_HEADER(HEADER-FILE, [ACTION-IF-FOUND [, ACTION-IF-NOT-FOUND]])
@@ -11,7 +11,7 @@ dnl
 dnl Same semantic as AC_CHECK_HEADER except that it aborts the configuration
 dnl script if the header file is not found.
 dnl
-dnl @version $Id: acinclude.m4,v 1.3 2001/07/19 09:15:27 loic Exp $
+dnl @version $Id: acinclude.m4,v 1.4 2002/07/03 07:41:54 loic Exp $
 dnl @author Loic Dachary <loic@senga.org>
 dnl
 AC_DEFUN([AC_MANDATORY_HEADER],
@@ -36,7 +36,7 @@ dnl
 dnl Same semantic as AC_CHECK_HEADERS except that it aborts the configuration
 dnl script if one of the headers file is not found.
 dnl
-dnl @version $Id: acinclude.m4,v 1.3 2001/07/19 09:15:27 loic Exp $
+dnl @version $Id: acinclude.m4,v 1.4 2002/07/03 07:41:54 loic Exp $
 dnl @author Loic Dachary <loic@senga.org>
 dnl 
 AC_DEFUN([AC_MANDATORY_HEADERS],
@@ -55,7 +55,7 @@ dnl
 dnl Same semantic as AC_CHECK_LIB except that it aborts the configuration
 dnl script if the library is not found or compilation fails.
 dnl
-dnl @version $Id: acinclude.m4,v 1.3 2001/07/19 09:15:27 loic Exp $
+dnl @version $Id: acinclude.m4,v 1.4 2002/07/03 07:41:54 loic Exp $
 dnl @author Loic Dachary <loic@senga.org>
 dnl
 AC_DEFUN([AC_MANDATORY_LIB],
@@ -109,7 +109,7 @@ dnl Currently supports g++ and gcc.
 dnl This macro must be put after AC_PROG_CC and AC_PROG_CXX in
 dnl configure.in
 dnl
-dnl @version $Id: acinclude.m4,v 1.3 2001/07/19 09:15:27 loic Exp $
+dnl @version $Id: acinclude.m4,v 1.4 2002/07/03 07:41:54 loic Exp $
 dnl @author Loic Dachary <loic@senga.org>
 dnl
 
