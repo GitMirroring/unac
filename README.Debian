@@ -32,7 +32,7 @@ cvs co unac
 # Name the directory according to upstream version otherwise debuild
 # is confused
 #
-cvs co -r debian_branch -d unac-X.X.X unac
+cvs co -r debian_potato -d unac-X.X.X unac
 #
 # Untar the distribution in the Debian branch. That will override
 # files and add new ones. Using merge (cvs update -j) is not fit

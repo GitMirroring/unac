@@ -19,5 +19,4 @@ unac.reference
 *.deb
 unac.spec
 autom4te.cache
-depcomp
 stamp-h1
