@@ -21,6 +21,7 @@
 #endif /* HAVE_CONFIG_H */
 
 #include <stdlib.h>
+#include <string.h>
 #include <iconv.h>
 #include <errno.h>
 
@@ -9195,6 +9196,8 @@ static int convert(const char* from, const char* to,
   size_t out_remain;
   size_t out_size;
   char* out_base;
+  int from_utf16 = !strcmp(utf16be(), from);
+  const char space[] = { 0x00, 0x20 };
 
   out_size = in_length > 0 ? in_length : 1024;
   if(*outp) {
@@ -9214,8 +9217,58 @@ static int convert(const char* from, const char* to,
   }
   do {
     if(iconv(cd, &in, &in_length, &out, &out_remain) == (size_t)-1) {
-      if(errno != E2BIG) {
+      switch(errno) {
+      case EILSEQ:
+	/*
+	 * If an illegal sequence is found in the context of unac_string
+	 * it means the unaccented version of a character contains
+	 * a sequence that cannot be mapped back to the original charset.
+	 * For instance, the 1/4 character in ISO-8859-1 is decomposed
+	 * in three characters including the FRACTION SLASH (2044) which
+	 * have no equivalent in the ISO-8859-1 map. One can argue that
+	 * the conversions tables should map it to the regular / character
+	 * or that a <compat> entry should be associated with it. 
+	 *
+	 * To cope with this situation, convert silently transform all
+	 * illegal sequences (EILSEQ) into a SPACE character 0x0020.
+	 *
+	 * In the general conversion case this behaviour is not desirable.
+	 */
+	if(from_utf16) {
+	  const char* tmp = space;
+	  size_t tmp_length = 2;
+	  if(iconv(cd, &tmp, &tmp_length, &out, &out_remain) == (size_t)-1) {
+	    if(errno == E2BIG)
+	      /* fall thru to the E2BIG case below */;
+	    else
+	      return -1;
+	  } else {
+	    /* The offending character was replaced by a SPACE, skip it. */
+	    in += 2;
+	    in_length -= 2;
+	    /* And continue conversion. */
+	    break;
+	  }
+	} else {
+	  return -1;
+	}
+      case E2BIG:
+	{
+	  /*
+	 * The output does not fit in the current out buffer, enlarge it.
+	 */
+	  int length = out - out_base;
+	  out_size *= 2;
+	  /* +1 for null */
+	  out_base = realloc(out_base, out_size + 1);
+	  if(out_base == 0) return -1;
+	  out = out_base + length;
+	  out_remain = out_size - length;
+	}
+	break;
+      default:
 	return -1;
+	break;
       }
       /*
        * The output does not fit in the current out buffer, enlarge it.
@@ -9274,3 +9327,10 @@ int unac_string(const char* charset,
 
   return 0;
 }
+
+
+const char* unac_version(void)
+{
+  return UNAC_VERSION;
+}
+

@@ -23,7 +23,7 @@ dnl
 dnl Same semantic as AC_CHECK_HEADER except that it aborts the configuration
 dnl script if the header file is not found.
 dnl
-dnl @version $Id: aclocal.m4,v 1.3.2.2 2001/01/12 06:10:02 remi_perrot Exp $
+dnl @version $Id: aclocal.m4,v 1.3.2.3 2001/02/10 23:42:41 remi_perrot Exp $
 dnl @author Loic Dachary <loic@senga.org>
 dnl
 AC_DEFUN([AC_MANDATORY_HEADER],
@@ -48,7 +48,7 @@ dnl
 dnl Same semantic as AC_CHECK_HEADERS except that it aborts the configuration
 dnl script if one of the headers file is not found.
 dnl
-dnl @version $Id: aclocal.m4,v 1.3.2.2 2001/01/12 06:10:02 remi_perrot Exp $
+dnl @version $Id: aclocal.m4,v 1.3.2.3 2001/02/10 23:42:41 remi_perrot Exp $
 dnl @author Loic Dachary <loic@senga.org>
 dnl 
 AC_DEFUN([AC_MANDATORY_HEADERS],
@@ -67,7 +67,7 @@ dnl
 dnl Same semantic as AC_CHECK_LIB except that it aborts the configuration
 dnl script if the library is not found or compilation fails.
 dnl
-dnl @version $Id: aclocal.m4,v 1.3.2.2 2001/01/12 06:10:02 remi_perrot Exp $
+dnl @version $Id: aclocal.m4,v 1.3.2.3 2001/02/10 23:42:41 remi_perrot Exp $
 dnl @author Loic Dachary <loic@senga.org>
 dnl
 AC_DEFUN([AC_MANDATORY_LIB],
@@ -121,7 +121,7 @@ dnl Currently supports g++ and gcc.
 dnl This macro must be put after AC_PROG_CC and AC_PROG_CXX in
 dnl configure.in
 dnl
-dnl @version $Id: aclocal.m4,v 1.3.2.2 2001/01/12 06:10:02 remi_perrot Exp $
+dnl @version $Id: aclocal.m4,v 1.3.2.3 2001/02/10 23:42:41 remi_perrot Exp $
 dnl @author Loic Dachary <loic@senga.org>
 dnl
 
@@ -170,7 +170,7 @@ dnl   #ifdef HAVE_LIBICONV
 dnl   #include <iconv.h>
 dnl   #endif /* HAVE_LIBICONV */
 dnl
-dnl @version $Id: aclocal.m4,v 1.3.2.2 2001/01/12 06:10:02 remi_perrot Exp $
+dnl @version $Id: aclocal.m4,v 1.3.2.3 2001/02/10 23:42:41 remi_perrot Exp $
 dnl @author Loic Dachary <loic@senga.org>
 dnl
 AC_DEFUN([CHECK_ICONV],

@@ -33,6 +33,7 @@ int main() {
   unsigned int c;
   unsigned short* p;
   int l;
+  (void)unac_version();
   for(c = 0; c <= 0xFFFF; c++) {
     unac_char_utf16(c, p, l);
     printf("%04X", c);

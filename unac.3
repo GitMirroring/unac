@@ -24,6 +24,8 @@ unac \- remove accents from string or character
 .ft CW
 #include <unac.h>
 
+const char* unac_version();
+
 int unac_string(const char* charset,
 		const char* in, int in_length,
 		char** out, int* out_length);
@@ -108,6 +110,12 @@ category. For a precise definition see the Unicode-3.0 normalization
 forms at http://www.unicode.org/unicode/reports/tr15/.
 
 .SH FUNCTIONS
+
+.TP
+.B const char* unac_version()
+
+Return the version number of
+.B unac.
 
 .TP
 .B int unac_string(const char* charset, const char* in, int in_length, char** out, int* out_length)
