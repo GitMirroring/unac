@@ -1,3 +1,9 @@
+unac (1.1.0-3) unstable; urgency=low
+
+  * Rebuild from sourcefore CVS repository 
+
+ -- Rémi Perrot <remi.perrot@mail.dotcom.fr>  Sat, 14 Oct 2000 17:53:38 +0200
+
 unac (1.1.0-2) unstable; urgency=low
 
   * Fix dependency bugs
