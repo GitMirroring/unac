@@ -1,5 +1,7 @@
 Thu Sep 28 18:13:41 2000  Loic Dachary  <loic@senga.org>
 
+	* release 1.1.0
+
 	* README (install): Add recommendations for Solaris
 
 	* unaccent.c (main): free the unaccented string before exit
