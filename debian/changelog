@@ -1,8 +1,8 @@
-unac (unac-1.3.0-1) unstable; urgency=low
+unac (1.3.0-1) unstable; urgency=low
 
-  * New upstream version 
+  * New upstream version
 
- -- Rémi Perrot <remi.perrot@mail.dotcom.fr>  Fri, 12 Jan 2001 07:07:20 +0100
+ -- Rémi Perrot <remi.perrot@mail.dotcom.fr>  Fri, 12 Jan 2001 07:27:26 +0100
 
 unac (1.2.0-1) unstable; urgency=low
 
