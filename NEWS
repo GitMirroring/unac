@@ -1,7 +1,8 @@
 Version 1.3.0
 
 * Add support for systems that do not have UTF-16BE defined
-  but only UTF-16 being implicitly big endian.
+  but only UTF-16 being implicitly big endian. It means that
+  it will work with both glibc-2.1.3 and glibc-2.1.94.
 
 * Fix occasional allocation bug
 
