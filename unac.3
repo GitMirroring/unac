@@ -154,7 +154,7 @@ ERROR section below for more information, the
 manual page may also help.
 
 .TP
-int unac_string_utf16(const char* in, int in_length, char** out, int* out_length)
+.B int unac_string_utf16(const char* in, int in_length, char** out, int* out_length)
 
 Has the same effect as
 .B unac_string("UTF-16", in, in_length, out, out_length).
@@ -166,7 +166,7 @@ function it is more efficient because no charset conversion of the
 input string (from and to UTF-16) is necessary.
 
 .TP
-unac_char_utf16(const unsigned short c, unsigned short* p, int l)
+.B unac_char_utf16(const unsigned short c, unsigned short* p, int l)
 
 .B Warning: this is a macro, each argument may be evaluated more than once.
 Returns the unaccented equivalent of the UTF-16 character
@@ -197,7 +197,7 @@ unac_debug_callback with anything but UNAC_DEBUG_NONE is not
 thread safe.
 
 .TP
-void unac_debug_callback(int level, unac_debug_print_t function, void* data)
+.B void unac_debug_callback(int level, unac_debug_print_t function, void* data)
 
 Set the debug level and define a printing function callback.
 The 
@@ -209,8 +209,8 @@ presumably to print them to the user.
 The
 .B 'data'
 is an opaque pointer that is passed along to
-.B function, should it
-need to manage a persistent context.
+.B function,
+should it need to manage a persistent context.
 
 The prototype of
 .B 'function'

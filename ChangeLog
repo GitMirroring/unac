@@ -1,3 +1,11 @@
+Mon Sep 09 10:53:28 2002  Loic Dachary <loic@gnu.org>
+
+	* unac.3: fix fontification problem
+
+Tue Sep 03 11:42:05 2002  Loic Dachary <loic@gnu.org>
+
+	* autogen.sh: autogen recognize Debian and RedHat
+
 Mon Sep 02 12:37:45 2002  Loic Dachary <loic@gnu.org>
 
 	* release 1.7.0
