@@ -16,6 +16,11 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
  */
 
+/*
+ * Provides functions to strip accents from a string in all the charset
+ * supported by iconv(3). See the unac(3) manual page for more information.
+ */
+
 #ifndef _unac_h
 #define _unac_h
 
