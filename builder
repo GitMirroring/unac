@@ -44,6 +44,7 @@ sub main {
     my(%ranges);
     open(FILE, "<$base") or die "cannot open $base for reading : $!";
     while(<FILE>) {
+	next if(/^\s*#/);    # Skip comments
 	my($code_value,
 	   $character_name,
 	   $general_category,
