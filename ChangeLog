@@ -1,3 +1,12 @@
+Sat Sep 30 11:48:35 2000  Loic Dachary  <loic@senga.org>
+
+	* debian: debian packaging specifications contributed by
+	  Rémi Perrot <remi.perrot@mail.dotcom.fr>
+
+Thu Sep 28 21:19:48 2000  Loic Dachary  <loic@senga.org>
+
+	* unac.3: document EINVAL error code.
+
 Thu Sep 28 18:13:41 2000  Loic Dachary  <loic@senga.org>
 
 	* release 1.1.0

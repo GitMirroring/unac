@@ -15,3 +15,4 @@ unactest
 unac.reference
 *.rpm
 *.tar.gz
+*.deb

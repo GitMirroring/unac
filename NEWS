@@ -1,2 +1,8 @@
+Version 1.1.0
+
+* Fix error handling bug
+
+* Recommend alternative iconv implementation for Solaris-2.6
+
 Version 1.0.0
 
