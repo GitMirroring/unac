@@ -33,29 +33,43 @@ cvs co unac
 # is confused
 #
 cvs co -r debian_branch -d unac-X.X.X unac
+#
+# Untar the distribution in the Debian branch. That will override
+# files and add new ones. Using merge (cvs update -j) is not fit
+# for this purpose because, for instance, the .version and the
+# ChangeLog files will always conflict.
+#
+tar -zxvf unac_X.X.X.orig.tar.gz
+#
+# Now we want to work within the cvs tree
+#
 cd unac-X.X.X
 #
-# Merge the changes of the upstream with the local files
-#
-cvs update -j upstream_version_X_X_X
-#
-# See which files have been removed from the upstream (yes, that
-# !@#$!#@ cvs does not do this for you)
+# See which files have been removed from the upstream
 #
 diff --exclude=CVS  --exclude='.#*' --brief -r . ../unac 
 #
 # Remove the files manualy by 
-# rm file + cvs delete file
+# cvs delete -f file
 # one by one.
 #
+cvs delete -f ...
+#
+# At that point a cvs update will show files with a question mark,
+# those files were added since the last distribution and must also
+# be added to the debian branch.
+#
+cvs add ...
+#
+# Update the changelog and review the other files
+#
 debchange --newversion X.X.X-1 "New upstream version"
-edit debian/rules to change the version number (only the major version)
 #
 # Finaly attempt to build the packages (binary + sources)
 # The -i asks debuild to ignore CVS related files
 # CHECK THE WARNINGS IN THE OUTPUT !!!!
 #
-debuild -uc -us -i'CVS|\.#|.cvsignore|README.Debian|unac.spec'
+debuild -uc -us -i'CVS|\.#|.cvsignore'
 #
 # Upload to debian or (if not debian dev) upload to ftp space and ring
 # the bell of the debian developer (igenibel@debian.org or check
