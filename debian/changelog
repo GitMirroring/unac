@@ -1,3 +1,11 @@
+unac (1.8.0-2) unstable; urgency=low
+
+  * libunac1-dev is in libdevel instead of devel
+
+  * configure permissions require explicit sh
+  
+ -- Loic Dachary (OuoU) <loic@debian.org>  Sun, 17 Oct 2004 21:34:25 +0200
+
 unac (1.8.0-1) unstable; urgency=low
 
   * New upstream version

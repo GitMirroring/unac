@@ -18,7 +18,7 @@ configure: configure-stamp
 configure-stamp:
 	dh_testdir
 	# Add here commands to configure the package.
-	./configure --prefix=/usr --mandir=\$${prefix}/share/man
+	/bin/sh ./configure --prefix=/usr --mandir=\$${prefix}/share/man
 
 	touch configure-stamp
 

@@ -19,7 +19,7 @@ Description: The unac programming library - runtime version
  package as well.
 
 Package: libunac1-dev
-Section: devel
+Section: libdevel
 Architecture: any
 Depends: libunac1 (= ${Source-Version}), libc6-dev
 Description: A C programmer's library that removes accents from a string 
