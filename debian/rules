@@ -52,7 +52,7 @@ binary-arch: build
 	dh_movefiles -punaccent usr/bin usr/share/man/man1
 	rm -rf debian/tmp/usr/{bin,include,share/man}
 	
-	dh_link usr/lib/libunac-1.1.0.so.1.0.0 usr/lib/libunac-1.1.0.so
+#	dh_link usr/lib/libunac-1.1.0.so.1.0.0 usr/lib/libunac-1.1.0.so
 
 	dh_installdocs -a README
 	#dh_installexamples -a

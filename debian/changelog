@@ -1,3 +1,9 @@
+unac (1.2.0-1) unstable; urgency=low
+
+  * New upstream version
+
+ -- Rémi Perrot <remi.perrot@mail.dotcom.fr>  Sat, 23 Dec 2000 18:49:45 +0100
+
 unac (1.1.0-3) unstable; urgency=low
 
   * Rebuild from sourcefore CVS repository 

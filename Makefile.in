@@ -80,7 +80,6 @@ host_triplet = @host@
 AS = @AS@
 CC = @CC@
 DLLTOOL = @DLLTOOL@
-LD = @LD@
 LIBTOOL = @LIBTOOL@
 LN_S = @LN_S@
 MAINT = @MAINT@
@@ -88,7 +87,6 @@ MAJOR_VERSION = @MAJOR_VERSION@
 MAKEINFO = @MAKEINFO@
 MICRO_VERSION = @MICRO_VERSION@
 MINOR_VERSION = @MINOR_VERSION@
-NM = @NM@
 OBJDUMP = @OBJDUMP@
 PACKAGE = @PACKAGE@
 PERL = @PERL@
@@ -116,7 +114,7 @@ unaccent_LDADD = libunac.la
 
 lib_LTLIBRARIES = libunac.la
 
-libunac_la_LDFLAGS = -release $(MAJOR_VERSION).$(MINOR_VERSION).$(MICRO_VERSION) -version-info $(MAJOR_VERSION)
+libunac_la_LDFLAGS = -version-info $(MAJOR_VERSION):$(MINOR_VERSION):$(MICRO_VERSION)
 libunac_la_SOURCES = unac.c
 
 include_HEADERS =  	unac.h
@@ -134,7 +132,7 @@ VERSION = $(MAJOR_VERSION).$(MINOR_VERSION).$(MICRO_VERSION)
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
 mkinstalldirs = $(SHELL) $(top_srcdir)/mkinstalldirs
 CONFIG_HEADER = config.h
-CONFIG_CLEAN_FILES =  t_unac
+CONFIG_CLEAN_FILES =  unac.spec t_unac
 LTLIBRARIES =  $(lib_LTLIBRARIES)
 
 
@@ -161,9 +159,9 @@ NROFF = nroff
 HEADERS =  $(include_HEADERS)
 
 DIST_COMMON =  README ./stamp-h.in AUTHORS COPYING ChangeLog INSTALL \
-Makefile.am Makefile.in NEWS acinclude.m4 aclocal.m4 config.guess \
-config.h.in config.sub configure configure.in install-sh ltconfig \
-ltmain.sh missing mkinstalldirs t_unac.in
+Makefile.am Makefile.in NEWS THANKS acinclude.m4 aclocal.m4 \
+config.guess config.h.in config.sub configure configure.in install-sh \
+ltconfig ltmain.sh missing mkinstalldirs t_unac.in unac.spec.in
 
 
 DISTFILES = $(DIST_COMMON) $(SOURCES) $(HEADERS) $(TEXINFOS) $(EXTRA_DIST)
@@ -219,6 +217,8 @@ distclean-hdr:
 	-rm -f config.h
 
 maintainer-clean-hdr:
+unac.spec: $(top_builddir)/config.status unac.spec.in
+	cd $(top_builddir) && CONFIG_FILES=$@ CONFIG_HEADERS= $(SHELL) ./config.status
 t_unac: $(top_builddir)/config.status t_unac.in
 	cd $(top_builddir) && CONFIG_FILES=$@ CONFIG_HEADERS= $(SHELL) ./config.status
 
