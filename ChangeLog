@@ -1,3 +1,12 @@
+Wed Oct 11 13:16:59 2000  Loic Dachary  <loic@senga.org>
+
+	* debian: remove debian dir, replace by unac_1.1.0-2.diff.gz that
+	  appears in the CVS tree for archival but will never be distributed.
+	  Debian specific stuff must not show in the sources so that debian
+	  team may produce various diffs according to the debian distribution
+	  and do not depend on the author. Thanks to Remy Perrot for making
+	  this point clear.
+
 Sun Oct 01 11:56:35 2000  Loic Dachary  <loic@senga.org>
 
 	* Makefile.am: change -release into -version-info
