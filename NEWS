@@ -1,5 +1,8 @@
 Version 1.3.0
 
+* Add support for systems that do not have UTF-16BE defined
+  but only UTF-16 being implicitly big endian.
+
 * Fix occasional allocation bug
 
 * Allocate returned buffer even if an empty string is given

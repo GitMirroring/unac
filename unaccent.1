@@ -47,8 +47,9 @@ exits on error.
 .I unaccent
 relies on the
 .B iconv(3)
-library to convert from the specified charset to UTF-16BE. You should
-check the manual pages for available charsets. On GNU/Linux the command
+library to convert from the specified charset to UTF-16BE (or UTF-16
+if UTF-16BE is not available). You should check the manual pages for
+available charsets. On GNU/Linux the command
 
 .nf
 .ft CW
