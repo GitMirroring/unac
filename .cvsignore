@@ -1,2 +1,17 @@
+config.log
+config.h
+config.cache
+libtool
+config.status
+stamp-h
+Makefile
+t_unac
+.deps
+.libs
+*.lo
+*.la
+unaccent
+unactest
+unac.reference
 *.rpm
 *.tar.gz
