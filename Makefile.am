@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2000 Loic Dachary
+# Copyright (C) 2000, 2001 Loic Dachary
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -73,12 +73,3 @@ rpm:
 	rpm -ba --clean --rmsource $$RPM_TOPDIR/SPECS/$(PACKAGE).spec ; \
 	mv $$RPM_TOPDIR/RPMS/i386/$(PACKAGE)-$(VERSION)-1.i386.rpm . ; \
 	mv $$RPM_TOPDIR/SRPMS/$(PACKAGE)-$(VERSION)-1.src.rpm .
-
-#
-# After this go to sourceforge.net/projects/unac, login, click file release
-# and follow instructions.
-#
-distribute:
-	ncftpput -V download.sourceforge.net /incoming $(PACKAGE)-$(VERSION)-1.i386.rpm
-	ncftpput -V download.sourceforge.net /incoming $(PACKAGE)-$(VERSION)-1.src.rpm
-	ncftpput -V download.sourceforge.net /incoming $(PACKAGE)-$(VERSION).tar.gz

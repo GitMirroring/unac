@@ -1,3 +1,7 @@
+Version 1.5.0
+
+* Minor documentation upgrades.
+
 Version 1.4.0
 
 * When unac_string finds an illegal sequence while converting,
