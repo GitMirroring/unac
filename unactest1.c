@@ -437,9 +437,10 @@ News
 ";
 
 int main() {
+  int i;
+  char* out = 0;
+  size_t out_length = 0;
   {
-    char* out = 0;
-    size_t out_length = 0;
     unac_string("ISO-8859-1", "été", 3, &out, &out_length);
     if(out_length != 3) {
       fprintf(stderr, "out_length == %d instead of 3\n", (int)out_length);
@@ -450,12 +451,9 @@ int main() {
       exit(1);
     }
 
-    free(out);
   }
 
-  {
-    char* out = 0;
-    size_t out_length = 0;
+  for(i = 0; i < 3; i++) {
     int longstr_length = strlen(longstr);
     if(unac_string("ISO-8859-1", longstr, longstr_length, &out, &out_length) == -1) {
       perror("unac_string longstr failed");
@@ -470,7 +468,9 @@ int main() {
       exit(1);
     }
 
-    free(out);
   }
+
+  free(out);
+
   return 0;
 }

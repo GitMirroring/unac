@@ -1,4 +1,14 @@
-Wed Jan 03 16:41:11 2001  root  <loic@senga.org>
+Sat Jan 06 14:39:24 2001  Loic Dachary  <loic@senga.org>
+
+	* unac.c (unac_string): do nothing when an empty string is
+	  sent but allocate the buffer anyway.
+
+	* unac.c (convert): fix allocation bug: it may occur that
+	  E2BIG is returned and out_remain is not 0. Do not alloc
+	  the output buffer from a size taken from the input_length
+	  if the input_length is null.
+
+Wed Jan 03 16:41:11 2001  Loic Dachary  <loic@senga.org>
 
 	* unactest1.c: Add test for re-allocation.
 
