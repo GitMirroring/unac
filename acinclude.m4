@@ -12,7 +12,7 @@ dnl Currently supports g++ and gcc.
 dnl This macro must be put after AC_PROG_CC and AC_PROG_CXX in
 dnl configure.in
 dnl
-dnl @version $Id: acinclude.m4,v 1.1 2000/09/22 23:11:12 loic Exp $
+dnl @version $Id: acinclude.m4,v 1.1.1.1 2000/09/22 23:11:12 loic Exp $
 dnl @author Loic Dachary <loic@senga.org>
 dnl
 
