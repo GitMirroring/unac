@@ -1,6 +1,6 @@
 Summary: A C library and a command that remove accents.
 Name: unac
-Version: 1.1.0
+Version: 1.2.0
 Release: 1
 License: GPL
 Vendor: Senga
@@ -28,7 +28,7 @@ command on GNU/Linux will show all charset supported.
 make
 
 %install
-make install prefix=$RPM_BUILD_ROOT/%{prefix}
+make DESTDIR=$RPM_BUILD_ROOT install
 
 %clean
 rm -rf ${RPM_BUILD_ROOT}

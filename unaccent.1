@@ -47,7 +47,7 @@ exits on error.
 .I unaccent
 relies on the
 .B iconv(3)
-library to convert from the specified charset to UTF-16. You should
+library to convert from the specified charset to UTF-16BE. You should
 check the manual pages for available charsets. On GNU/Linux the command
 
 .nf
@@ -66,7 +66,7 @@ and check that the result is
 
 .nf
 .ft CW
-unaccent iso-8859-1 été ete
+unaccent ISO-8859-1 été ete
 .ft R
 .fi
 
@@ -78,7 +78,7 @@ and put the result in file
 
 .nf
 .ft CW
-unaccent iso-8859-1 < myfile > myfile.unaccent
+unaccent ISO-8859-1 < myfile > myfile.unaccent
 .ft R
 .fi
 
