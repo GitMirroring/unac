@@ -72,7 +72,7 @@ DISTCLEANFILES = config.log config.status
 UNICODEDATA = UnicodeData-$(UNICODE_VERSION).txt
 
 EXTRA_DIST = builder.in $(UNICODEDATA) .version t_unac.in \
-	unaccent.1 unac.3 unac-config
+	unaccent.1 unac.3
 
 pkgconfigdir = ${libdir}/pkgconfig
 pkgconfig_DATA = unac.pc

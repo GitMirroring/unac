@@ -39,7 +39,7 @@ dnl
 dnl Same semantic as AC_CHECK_HEADER except that it aborts the configuration
 dnl script if the header file is not found.
 dnl
-dnl @version $Id: aclocal.m4,v 1.9 2002/09/02 10:40:09 loic Exp $
+dnl @version $Id: aclocal.m4,v 1.10 2002/09/02 10:51:42 loic Exp $
 dnl @author Loic Dachary <loic@senga.org>
 dnl
 AC_DEFUN([AC_MANDATORY_HEADER],
@@ -64,7 +64,7 @@ dnl
 dnl Same semantic as AC_CHECK_HEADERS except that it aborts the configuration
 dnl script if one of the headers file is not found.
 dnl
-dnl @version $Id: aclocal.m4,v 1.9 2002/09/02 10:40:09 loic Exp $
+dnl @version $Id: aclocal.m4,v 1.10 2002/09/02 10:51:42 loic Exp $
 dnl @author Loic Dachary <loic@senga.org>
 dnl 
 AC_DEFUN([AC_MANDATORY_HEADERS],
@@ -83,7 +83,7 @@ dnl
 dnl Same semantic as AC_CHECK_LIB except that it aborts the configuration
 dnl script if the library is not found or compilation fails.
 dnl
-dnl @version $Id: aclocal.m4,v 1.9 2002/09/02 10:40:09 loic Exp $
+dnl @version $Id: aclocal.m4,v 1.10 2002/09/02 10:51:42 loic Exp $
 dnl @author Loic Dachary <loic@senga.org>
 dnl
 AC_DEFUN([AC_MANDATORY_LIB],
@@ -137,7 +137,7 @@ dnl Currently supports g++ and gcc.
 dnl This macro must be put after AC_PROG_CC and AC_PROG_CXX in
 dnl configure.in
 dnl
-dnl @version $Id: aclocal.m4,v 1.9 2002/09/02 10:40:09 loic Exp $
+dnl @version $Id: aclocal.m4,v 1.10 2002/09/02 10:51:42 loic Exp $
 dnl @author Loic Dachary <loic@senga.org>
 dnl
 
