@@ -20,25 +20,26 @@
 unaccent \- remove accents from input stream or a string
 
 .SH SYNOPSIS
-unaccent charset [string] [expected]
-
+unaccent [--debug_low] [--debug_high] [-h] charset [string] [expected]
 .SH DESCRIPTION
 With a single argument, 
 .I unaccent
-read data from stdin, replace accented letters by their unaccented
-equivalent and write the result on stdout.
-If the second argument is provided
+reads data from stdin, replaces accented letters by their unaccented
+equivalent and writes the result on stdout.
+If the second argument
+.B ('string')
+is provided
 .I unaccent
 transforms it by replacing accented letters by their unaccented
 equivalent. The
 result is printed on the standard output. 
-In both cases, the charset of the input
+The charset of the input
 string or the data read from stdin is specified by the
-.B charset
-argument. The output is printed using the same charset.
+.B 'charset'
+argument (ISO-8859-15 for instance). The output is printed using the same charset.
 .P
 If the 
-.B expected 
+.B 'expected'
 argument is provided, the output string is compared to it. If they
 are not equal 
 .I unaccent
@@ -53,15 +54,29 @@ available charsets. On GNU/Linux the command
 
 .nf
 .ft CW
-iconv --list
+iconv -l
 .ft R
 .fi
 
 shows all available charsets.
 
-.I unaccent
-without arguments will give a short usage and the unac version
-number.
+.SH OPTIONS
+.TP
+.B --debug_low
+Prints human readable information about the unaccentuation process. See
+.B unac(3)
+for more information.
+
+.TP
+.B --debug_high
+Prints very detailed information about the unaccentuation process. 
+See
+.B unac(3)
+for more information.
+
+.TP
+.B --help -h
+Prints a short usage and exits.
 
 .SH EXAMPLES
 Remove accents from the string

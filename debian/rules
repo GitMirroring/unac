@@ -6,7 +6,7 @@
 #export DH_VERBOSE=1
 
 # This is the debhelper compatability version to use.
-export DH_COMPAT=2
+export DH_COMPAT=3
 
 # option 2, assuming the library is created as src/.libs/libfoo.so.2.0.5 or so
 version=`ls src/.libs/lib*.so.* | \
@@ -27,7 +27,7 @@ build-stamp:
 	dh_testdir
 
 	# Add here commands to compile the package.
-	$(MAKE)
+	$(MAKE) CFLAGS=-O6
 
 	touch build-stamp
 
@@ -48,7 +48,7 @@ install: build
 	dh_installdirs
 
 	@# Add here commands to install the package into debian/tmp
-	$(MAKE) install prefix=$(CURDIR)/debian/tmp/usr
+	$(MAKE) DESTDIR=$(CURDIR)/debian/tmp install
 
 
 # Build architecture-independent files here.
@@ -79,10 +79,10 @@ binary-arch: build install
 	dh_strip
 	dh_compress
 	dh_fixperms
-	dh_makeshlibs -V
+	dh_makeshlibs
 	dh_installdeb
 #	dh_perl
-	dh_shlibdeps -l debian/libunac1/usr/lib
+	dh_shlibdeps
 	dh_gencontrol
 	dh_md5sums
 	dh_builddeb

@@ -1,3 +1,18 @@
+dnl Copyright (C) 2000, 2001, 2002 Loic Dachary <loic@senga.org>
+dnl
+dnl This program is free software; you can redistribute it and/or modify
+dnl it under the terms of the GNU General Public License as published by
+dnl the Free Software Foundation; either version 2 of the License, or
+dnl (at your option) any later version.
+dnl
+dnl This program is distributed in the hope that it will be useful,
+dnl but WITHOUT ANY WARRANTY; without even the implied warranty of
+dnl MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+dnl GNU General Public License for more details.
+dnl
+dnl You should have received a copy of the GNU General Public License
+dnl along with this program; if not, write to the Free Software
+dnl Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
 dnl
 dnl Local autoconf definitions. Try to follow the guidelines of the autoconf
 dnl macro repository so that integration in the repository is easy.
@@ -11,7 +26,7 @@ dnl
 dnl Same semantic as AC_CHECK_HEADER except that it aborts the configuration
 dnl script if the header file is not found.
 dnl
-dnl @version $Id: acinclude.m4,v 1.2.2.2 2002/07/03 08:22:04 loic Exp $
+dnl @version $Id: acinclude.m4,v 1.2.2.3 2002/09/02 11:37:36 loic Exp $
 dnl @author Loic Dachary <loic@senga.org>
 dnl
 AC_DEFUN([AC_MANDATORY_HEADER],
@@ -36,7 +51,7 @@ dnl
 dnl Same semantic as AC_CHECK_HEADERS except that it aborts the configuration
 dnl script if one of the headers file is not found.
 dnl
-dnl @version $Id: acinclude.m4,v 1.2.2.2 2002/07/03 08:22:04 loic Exp $
+dnl @version $Id: acinclude.m4,v 1.2.2.3 2002/09/02 11:37:36 loic Exp $
 dnl @author Loic Dachary <loic@senga.org>
 dnl 
 AC_DEFUN([AC_MANDATORY_HEADERS],
@@ -55,7 +70,7 @@ dnl
 dnl Same semantic as AC_CHECK_LIB except that it aborts the configuration
 dnl script if the library is not found or compilation fails.
 dnl
-dnl @version $Id: acinclude.m4,v 1.2.2.2 2002/07/03 08:22:04 loic Exp $
+dnl @version $Id: acinclude.m4,v 1.2.2.3 2002/09/02 11:37:36 loic Exp $
 dnl @author Loic Dachary <loic@senga.org>
 dnl
 AC_DEFUN([AC_MANDATORY_LIB],
@@ -109,7 +124,7 @@ dnl Currently supports g++ and gcc.
 dnl This macro must be put after AC_PROG_CC and AC_PROG_CXX in
 dnl configure.in
 dnl
-dnl @version $Id: acinclude.m4,v 1.2.2.2 2002/07/03 08:22:04 loic Exp $
+dnl @version $Id: acinclude.m4,v 1.2.2.3 2002/09/02 11:37:36 loic Exp $
 dnl @author Loic Dachary <loic@senga.org>
 dnl
 

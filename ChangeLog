@@ -1,4 +1,37 @@
+Mon Sep 02 12:37:45 2002  Loic Dachary <loic@gnu.org>
+
+	* release 1.7.0
+
+	* unac.3, unaccent.1: rewrote and proofread
+
+Wed Aug 28 13:26:12 2002  Loic Dachary <loic@gnu.org>
+
+	* unaccent.c: debug options --debug_low and --debug_high
+	
+	* configure.in: test vsnprintf, if not disable debug functions
+
+	* unac.[ch]: implement debug functions
+
+	* UnicodeData-3.2.0.txt: added UCD terms and original file
+	  location.
+
+	* README: Add license section mentioning UCD terms
+	
+	* t_unac: added regression test to make sure the bug
+	  reported by Rune Nordbøe Skillingstad does not show
+	  up again. Improved information level when a bug is
+	  found.
+	
+	* UnicodeData-3.2.0.txt: Rune Nordbøe Skillingstad
+	  <runesk@linpro.no> says: 2 LATIN characters used in Norway
+	  didn't have a "Character Decomposition Mapping". I've submitted
+	  a patch to unicode.org that fixes this problem, but it might
+	  take some time before somebody there have time to do something
+	  about it.
+
 Wed Jul 03 07:30:36 2002  Loic Dachary <loic@gnu.org>
+
+	* release 1.6.0
 
 	* configure.in, README: update libiconv URLs
 

@@ -16,49 +16,66 @@
 # Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
 #
 
-UNICODEDATA = UnicodeData-$(UNICODE_VERSION).txt
-
-EXTRA_DIST = builder.in $(UNICODEDATA) .version t_unac.in \
-	unaccent.1 unac.3
-
+#
+# Documentation
+#
 man_MANS = unaccent.1 unac.3
-
 INCLUDES = -DUNAC_VERSION=\"$(VERSION)\"
 
-noinst_PROGRAMS = unactest unactest1
-
-unactest_SOURCES = unactest.c
-unactest_DEPENDENCIES = libunac.la
-unactest_LDFLAGS = $(PROFILING)
-unactest_LDADD = libunac.la
-
-unactest1_SOURCES = unactest1.c
-unactest1_DEPENDENCIES = libunac.la
-unactest1_LDFLAGS = $(PROFILING)
-unactest1_LDADD = libunac.la
+#
+# Support programs
+#
+noinst_HEADERS = \
+	getopt.h
 
 bin_PROGRAMS = unaccent
-
-unaccent_SOURCES = unaccent.c
-unaccent_DEPENDENCIES = libunac.la
+unaccent_SOURCES = unaccent.c 
 unaccent_LDFLAGS = $(PROFILING)
-unaccent_LDADD = libunac.la
+unaccent_LDADD = @LIBOBJS@ libunac.la
 
+#
+# Library and headers
+#
 lib_LTLIBRARIES = libunac.la
-
 libunac_la_LDFLAGS = -version-info $(MAJOR_VERSION):$(MINOR_VERSION):$(MICRO_VERSION)
 libunac_la_SOURCES = unac.c
 
 include_HEADERS = \
 	unac.h
 
-TESTS = t_unac
-
-clean-local:
-	rm -f unac.reference
-
 unac.c: $(UNICODEDATA) builder.in
 	$(PERL) builder -source -database=$(srcdir)/$(UNICODEDATA)
+
+#
+# Tests
+#
+TESTS = t_unac
+
+noinst_PROGRAMS = unactest unactest1
+
+unactest_SOURCES = unactest.c
+unactest_LDFLAGS = $(PROFILING)
+unactest_LDADD = libunac.la
+
+unactest1_SOURCES = unactest1.c
+unactest1_LDFLAGS = $(PROFILING)
+unactest1_LDADD = libunac.la
+
+#
+# Packaging
+#
+
+MAINTAINERCLEANFILES = $(DISTCLEANFILES)
+
+DISTCLEANFILES = config.log config.status
+
+UNICODEDATA = UnicodeData-$(UNICODE_VERSION).txt
+
+EXTRA_DIST = builder.in $(UNICODEDATA) .version t_unac.in \
+	unaccent.1 unac.3
+
+pkgconfigdir = ${libdir}/pkgconfig
+pkgconfig_DATA = unac.pc
 
 #
 # Build source and binary rpms. As of rpm-3.0, the ~/.rpmmacros
@@ -75,3 +92,10 @@ rpm:
 	rpm -ba --clean --rmsource $$RPM_TOPDIR/SPECS/$(PACKAGE).spec ; \
 	mv $$RPM_TOPDIR/RPMS/i386/$(PACKAGE)-$(VERSION)-1.i386.rpm . ; \
 	mv $$RPM_TOPDIR/SRPMS/$(PACKAGE)-$(VERSION)-1.src.rpm .
+
+#
+# Cleanup
+#
+clean-local:
+	rm -f unac.reference
+

@@ -4,7 +4,7 @@
 # Created: 1993-05-16
 # Public domain
 
-# $Id: mkinstalldirs,v 1.1.1.1.2.1 2002/07/03 08:22:05 loic Exp $
+# $Id: mkinstalldirs,v 1.1.1.1.2.2 2002/09/02 11:37:36 loic Exp $
 
 errstatus=0
 

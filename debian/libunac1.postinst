@@ -1,5 +1,5 @@
 #! /bin/sh
-# postinst script for unac
+# postinst script for libunac1
 #
 # see: dh_installdeb(1)
 
@@ -22,9 +22,15 @@ set -e
 #     installation fails and the `postinst' is called with `abort-upgrade',
 #     `abort-remove' or `abort-deconfigure'.
 
+if [ "$1" = "configure" ]; then
+	if [ -d /usr/doc -a ! -e /usr/doc/libunac1 \
+            -a -d /usr/share/doc/libunac1 ]; then
+	         ln -sf ../share/doc/libunac1 /usr/doc/libunac1
+	fi
+fi
+
 case "$1" in
     configure)
-    ldconfig
 
     ;;
 

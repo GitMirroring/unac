@@ -32,6 +32,10 @@
 #include <string.h>
 #include <iconv.h>
 #include <errno.h>
+#ifdef HAVE_VSNPRINTF
+#include <stdio.h>
+#include <stdarg.h>
+#endif /* HAVE_VSNPRINTF */
 
 #include "unac.h"
 
@@ -83,6 +87,9 @@
  * 	0041 LATIN CAPITAL LETTER A
  * 00C5 LATIN CAPITAL LETTER A WITH RING ABOVE
  * 	0041 LATIN CAPITAL LETTER A
+ * 00C6 LATIN CAPITAL LETTER AE
+ * 	0041 LATIN CAPITAL LETTER A
+ * 	0045 LATIN CAPITAL LETTER E
  * 00C7 LATIN CAPITAL LETTER C WITH CEDILLA
  * 	0043 LATIN CAPITAL LETTER C
  * 00C8 LATIN CAPITAL LETTER E WITH GRAVE
@@ -113,6 +120,8 @@
  * 	004F LATIN CAPITAL LETTER O
  * 00D6 LATIN CAPITAL LETTER O WITH DIAERESIS
  * 	004F LATIN CAPITAL LETTER O
+ * 00D8 LATIN CAPITAL LETTER O WITH STROKE
+ * 	004F LATIN CAPITAL LETTER O
  * 00D9 LATIN CAPITAL LETTER U WITH GRAVE
  * 	0055 LATIN CAPITAL LETTER U
  * 00DA LATIN CAPITAL LETTER U WITH ACUTE
@@ -135,6 +144,9 @@
  * 	0061 LATIN SMALL LETTER A
  * 00E5 LATIN SMALL LETTER A WITH RING ABOVE
  * 	0061 LATIN SMALL LETTER A
+ * 00E6 LATIN SMALL LETTER AE
+ * 	0061 LATIN SMALL LETTER A
+ * 	0065 LATIN SMALL LETTER E
  * 00E7 LATIN SMALL LETTER C WITH CEDILLA
  * 	0063 LATIN SMALL LETTER C
  * 00E8 LATIN SMALL LETTER E WITH GRAVE
@@ -164,6 +176,8 @@
  * 00F5 LATIN SMALL LETTER O WITH TILDE
  * 	006F LATIN SMALL LETTER O
  * 00F6 LATIN SMALL LETTER O WITH DIAERESIS
+ * 	006F LATIN SMALL LETTER O
+ * 00F8 LATIN SMALL LETTER O WITH STROKE
  * 	006F LATIN SMALL LETTER O
  * 00F9 LATIN SMALL LETTER U WITH GRAVE
  * 	0075 LATIN SMALL LETTER U
@@ -486,9 +500,11 @@
  * 01E1 LATIN SMALL LETTER A WITH DOT ABOVE AND MACRON
  * 	0061 LATIN SMALL LETTER A
  * 01E2 LATIN CAPITAL LETTER AE WITH MACRON
- * 	00C6 LATIN CAPITAL LETTER AE
+ * 	0041 LATIN CAPITAL LETTER A
+ * 	0045 LATIN CAPITAL LETTER E
  * 01E3 LATIN SMALL LETTER AE WITH MACRON
- * 	00E6 LATIN SMALL LETTER AE
+ * 	0061 LATIN SMALL LETTER A
+ * 	0065 LATIN SMALL LETTER E
  * 01E6 LATIN CAPITAL LETTER G WITH CARON
  * 	0047 LATIN CAPITAL LETTER G
  * 01E7 LATIN SMALL LETTER G WITH CARON
@@ -533,13 +549,15 @@
  * 01FB LATIN SMALL LETTER A WITH RING ABOVE AND ACUTE
  * 	0061 LATIN SMALL LETTER A
  * 01FC LATIN CAPITAL LETTER AE WITH ACUTE
- * 	00C6 LATIN CAPITAL LETTER AE
+ * 	0041 LATIN CAPITAL LETTER A
+ * 	0045 LATIN CAPITAL LETTER E
  * 01FD LATIN SMALL LETTER AE WITH ACUTE
- * 	00E6 LATIN SMALL LETTER AE
+ * 	0061 LATIN SMALL LETTER A
+ * 	0065 LATIN SMALL LETTER E
  * 01FE LATIN CAPITAL LETTER O WITH STROKE AND ACUTE
- * 	00D8 LATIN CAPITAL LETTER O WITH STROKE
+ * 	004F LATIN CAPITAL LETTER O
  * 01FF LATIN SMALL LETTER O WITH STROKE AND ACUTE
- * 	00F8 LATIN SMALL LETTER O WITH STROKE
+ * 	006F LATIN SMALL LETTER O
  * 0200 LATIN CAPITAL LETTER A WITH DOUBLE GRAVE
  * 	0041 LATIN CAPITAL LETTER A
  * 0201 LATIN SMALL LETTER A WITH DOUBLE GRAVE
@@ -11958,15 +11976,15 @@ unsigned short unac_indexes[UNAC_INDEXES_SIZE] = {
 unsigned char unac_positions[UNAC_BLOCK_COUNT][UNAC_BLOCK_SIZE + 1] = {
 /* 0 */ { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32 },
 /* 1 */ { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 31, 34, 37, 38 },
-/* 2 */ { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32 },
-/* 3 */ { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32 },
+/* 2 */ { 0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33 },
+/* 3 */ { 0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33 },
 /* 4 */ { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32 },
 /* 5 */ { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 35 },
 /* 6 */ { 0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34 },
 /* 7 */ { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32 },
 /* 8 */ { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32 },
 /* 9 */ { 0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41 },
-/* 10 */ { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 21, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35 },
+/* 10 */ { 0, 1, 2, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 23, 25, 26, 27, 28, 29, 30, 31, 32, 33, 35, 37, 38, 39 },
 /* 11 */ { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32 },
 /* 12 */ { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32 },
 /* 13 */ { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32 },
@@ -12138,15 +12156,15 @@ unsigned char unac_positions[UNAC_BLOCK_COUNT][UNAC_BLOCK_SIZE + 1] = {
 
 unsigned short unac_data0[] = { 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF };
 unsigned short unac_data1[] = { 0x0020, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0x0020, 0xFFFF, 0x0061, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0x0020, 0xFFFF, 0xFFFF, 0x0032, 0x0033, 0x0020, 0x03BC, 0xFFFF, 0xFFFF, 0x0020, 0x0031, 0x006F, 0xFFFF, 0x0031, 0x2044, 0x0034, 0x0031, 0x2044, 0x0032, 0x0033, 0x2044, 0x0034, 0xFFFF };
-unsigned short unac_data2[] = { 0x0041, 0x0041, 0x0041, 0x0041, 0x0041, 0x0041, 0xFFFF, 0x0043, 0x0045, 0x0045, 0x0045, 0x0045, 0x0049, 0x0049, 0x0049, 0x0049, 0xFFFF, 0x004E, 0x004F, 0x004F, 0x004F, 0x004F, 0x004F, 0xFFFF, 0xFFFF, 0x0055, 0x0055, 0x0055, 0x0055, 0x0059, 0xFFFF, 0xFFFF };
-unsigned short unac_data3[] = { 0x0061, 0x0061, 0x0061, 0x0061, 0x0061, 0x0061, 0xFFFF, 0x0063, 0x0065, 0x0065, 0x0065, 0x0065, 0x0069, 0x0069, 0x0069, 0x0069, 0xFFFF, 0x006E, 0x006F, 0x006F, 0x006F, 0x006F, 0x006F, 0xFFFF, 0xFFFF, 0x0075, 0x0075, 0x0075, 0x0075, 0x0079, 0xFFFF, 0x0079 };
+unsigned short unac_data2[] = { 0x0041, 0x0041, 0x0041, 0x0041, 0x0041, 0x0041, 0x0041, 0x0045, 0x0043, 0x0045, 0x0045, 0x0045, 0x0045, 0x0049, 0x0049, 0x0049, 0x0049, 0xFFFF, 0x004E, 0x004F, 0x004F, 0x004F, 0x004F, 0x004F, 0xFFFF, 0x004F, 0x0055, 0x0055, 0x0055, 0x0055, 0x0059, 0xFFFF, 0xFFFF };
+unsigned short unac_data3[] = { 0x0061, 0x0061, 0x0061, 0x0061, 0x0061, 0x0061, 0x0061, 0x0065, 0x0063, 0x0065, 0x0065, 0x0065, 0x0065, 0x0069, 0x0069, 0x0069, 0x0069, 0xFFFF, 0x006E, 0x006F, 0x006F, 0x006F, 0x006F, 0x006F, 0xFFFF, 0x006F, 0x0075, 0x0075, 0x0075, 0x0075, 0x0079, 0xFFFF, 0x0079 };
 unsigned short unac_data4[] = { 0x0041, 0x0061, 0x0041, 0x0061, 0x0041, 0x0061, 0x0043, 0x0063, 0x0043, 0x0063, 0x0043, 0x0063, 0x0043, 0x0063, 0x0044, 0x0064, 0xFFFF, 0xFFFF, 0x0045, 0x0065, 0x0045, 0x0065, 0x0045, 0x0065, 0x0045, 0x0065, 0x0045, 0x0065, 0x0047, 0x0067, 0x0047, 0x0067 };
 unsigned short unac_data5[] = { 0x0047, 0x0067, 0x0047, 0x0067, 0x0048, 0x0068, 0xFFFF, 0xFFFF, 0x0049, 0x0069, 0x0049, 0x0069, 0x0049, 0x0069, 0x0049, 0x0069, 0x0049, 0xFFFF, 0x0049, 0x004A, 0x0069, 0x006A, 0x004A, 0x006A, 0x004B, 0x006B, 0xFFFF, 0x004C, 0x006C, 0x004C, 0x006C, 0x004C, 0x006C, 0x004C, 0x00B7 };
 unsigned short unac_data6[] = { 0x006C, 0x00B7, 0xFFFF, 0xFFFF, 0x004E, 0x006E, 0x004E, 0x006E, 0x004E, 0x006E, 0x02BC, 0x006E, 0xFFFF, 0xFFFF, 0x004F, 0x006F, 0x004F, 0x006F, 0x004F, 0x006F, 0xFFFF, 0xFFFF, 0x0052, 0x0072, 0x0052, 0x0072, 0x0052, 0x0072, 0x0053, 0x0073, 0x0053, 0x0073, 0x0053, 0x0073 };
 unsigned short unac_data7[] = { 0x0053, 0x0073, 0x0054, 0x0074, 0x0054, 0x0074, 0xFFFF, 0xFFFF, 0x0055, 0x0075, 0x0055, 0x0075, 0x0055, 0x0075, 0x0055, 0x0075, 0x0055, 0x0075, 0x0055, 0x0075, 0x0057, 0x0077, 0x0059, 0x0079, 0x0059, 0x005A, 0x007A, 0x005A, 0x007A, 0x005A, 0x007A, 0x0073 };
 unsigned short unac_data8[] = { 0x004F, 0x006F, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0x0055, 0x0075, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF };
 unsigned short unac_data9[] = { 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0x0044, 0x005A, 0x0044, 0x007A, 0x0064, 0x007A, 0x004C, 0x004A, 0x004C, 0x006A, 0x006C, 0x006A, 0x004E, 0x004A, 0x004E, 0x006A, 0x006E, 0x006A, 0x0041, 0x0061, 0x0049, 0x0069, 0x004F, 0x006F, 0x0055, 0x0075, 0x0055, 0x0075, 0x0055, 0x0075, 0x0055, 0x0075, 0x0055, 0x0075, 0xFFFF, 0x0041, 0x0061 };
-unsigned short unac_data10[] = { 0x0041, 0x0061, 0x00C6, 0x00E6, 0xFFFF, 0xFFFF, 0x0047, 0x0067, 0x004B, 0x006B, 0x004F, 0x006F, 0x004F, 0x006F, 0x01B7, 0x0292, 0x006A, 0x0044, 0x005A, 0x0044, 0x007A, 0x0064, 0x007A, 0x0047, 0x0067, 0xFFFF, 0xFFFF, 0x004E, 0x006E, 0x0041, 0x0061, 0x00C6, 0x00E6, 0x00D8, 0x00F8 };
+unsigned short unac_data10[] = { 0x0041, 0x0061, 0x0041, 0x0045, 0x0061, 0x0065, 0xFFFF, 0xFFFF, 0x0047, 0x0067, 0x004B, 0x006B, 0x004F, 0x006F, 0x004F, 0x006F, 0x01B7, 0x0292, 0x006A, 0x0044, 0x005A, 0x0044, 0x007A, 0x0064, 0x007A, 0x0047, 0x0067, 0xFFFF, 0xFFFF, 0x004E, 0x006E, 0x0041, 0x0061, 0x0041, 0x0045, 0x0061, 0x0065, 0x004F, 0x006F };
 unsigned short unac_data11[] = { 0x0041, 0x0061, 0x0041, 0x0061, 0x0045, 0x0065, 0x0045, 0x0065, 0x0049, 0x0069, 0x0049, 0x0069, 0x004F, 0x006F, 0x004F, 0x006F, 0x0052, 0x0072, 0x0052, 0x0072, 0x0055, 0x0075, 0x0055, 0x0075, 0x0053, 0x0073, 0x0054, 0x0074, 0xFFFF, 0xFFFF, 0x0048, 0x0068 };
 unsigned short unac_data12[] = { 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0x0041, 0x0061, 0x0045, 0x0065, 0x004F, 0x006F, 0x004F, 0x006F, 0x004F, 0x006F, 0x004F, 0x006F, 0x0059, 0x0079, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF };
 unsigned short unac_data13[] = { 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0x0068, 0x0266, 0x006A, 0x0072, 0x0279, 0x027B, 0x0281, 0x0077, 0x0079, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF };
@@ -12497,6 +12515,78 @@ unac_data177
 };
 /* Generated by builder. Do not modify. End tables */
 
+/*
+ * Debug level. See unac.h for a detailed discussion of the
+ * values.
+ */
+static int debug_level = UNAC_DEBUG_NONE;
+
+#ifdef UNAC_DEBUG_AVAILABLE
+
+/*
+ * Default debug function, printing on stderr.
+ */
+static void debug_doprint_default(const char* message, void* data)
+{
+  fprintf(stderr, "%s", message);
+}
+
+/*
+ * Default doprint handler is debug_doprint.
+ */
+static unac_debug_print_t debug_doprint = debug_doprint_default;
+/*
+ * Default app data is null.
+ */
+static void* debug_appdata = (void*)0;
+
+/*
+ * Generate a debug message (arguments ala printf) and
+ * send it to the doprint handler.
+ */
+#define DEBUG debug_print("%s:%d: ", __FILE__, __LINE__), debug_print
+#define DEBUG_APPEND debug_print
+static void debug_print(const char* message, ...)
+{
+#define UNAC_MAXIMUM_MESSAGE_SIZE 512
+  /*
+   * UNAC_MAXIMUM_MESSAGE_SIZE is supposedly enough but I
+   * do trust some vsnprintf implementations to be bugous.
+   */
+  char unac_message_buffer[UNAC_MAXIMUM_MESSAGE_SIZE+1] = { '\0' };
+  va_list args;
+  va_start(args, message);
+  if(vsnprintf(unac_message_buffer, UNAC_MAXIMUM_MESSAGE_SIZE, message, args) < 0) {
+    char tmp[UNAC_MAXIMUM_MESSAGE_SIZE];
+    sprintf(tmp, "[message larger than %d, truncated]", UNAC_MAXIMUM_MESSAGE_SIZE);
+    debug_doprint(tmp, debug_appdata);
+  }
+  va_end(args);
+  unac_message_buffer[UNAC_MAXIMUM_MESSAGE_SIZE] = '\0';
+
+  debug_doprint(unac_message_buffer, debug_appdata);
+}
+
+void unac_debug_callback(int level, unac_debug_print_t function, void* data)
+{
+  debug_level = level;
+  if(function)
+    debug_doprint = function;
+  debug_appdata = data;
+}
+
+#else /* UNAC_DEBUG_AVAILABLE */
+#define DEBUG 
+#define DEBUG_APPEND
+#endif /* UNAC_DEBUG_AVAILABLE */
+
+
+/*
+ * If UTF-16BE exists, use it. If not, use UTF-16 and hope it is
+ * encoded in big endian. This fallback is a iconv related
+ * compatibility hack introduced in some GNU/Linux distributions that
+ * did not know UTF-16BE.
+ */
 static const char* utf16be()
 {
   iconv_t cd;
@@ -12504,6 +12594,7 @@ static const char* utf16be()
 
   if(name == 0) {
     if((cd = iconv_open("UTF-16BE", "UTF-16BE")) == (iconv_t)-1) {
+      if(debug_level == UNAC_DEBUG_LOW) DEBUG("could not find UTF-16BE (see iconv -l), using UTF-16. If UTF-16 happens to be encoded in little endian, be prepared for an horrible mess.");
       name = "UTF-16";
     } else {
       iconv_close(cd);
@@ -12540,18 +12631,52 @@ int unac_string_utf16(const char* in, size_t in_length,
     int l;
     int k;
     c = (in[i] << 8) | (in[i + 1] & 0xff);
+    /*
+     * Lookup the tables for decomposition information
+     */
     unac_char_utf16(c, p, l);
+    /*
+     * Explain what's done in great detail
+     */
+    if(debug_level == UNAC_DEBUG_HIGH) {
+      unsigned short index = unac_indexes[(c) >> UNAC_BLOCK_SHIFT];
+      unsigned char position = (c) & UNAC_BLOCK_MASK;
+      DEBUG("unac_data%d[%d] & unac_positions[%d][%d]: ", index, unac_positions[index][position], index, position+1);
+      DEBUG_APPEND("0x%04x => ", (c));
+      if(l == 0) {
+	DEBUG_APPEND("untouched\n");
+      } else {
+	int i;
+	for(i = 0; i < l; i++)
+	  DEBUG_APPEND("0x%04x ", p[i]);
+	DEBUG_APPEND("\n");
+      }
+    }
+    /*
+     * Make sure there is enough space to hold the decomposition
+     */
     if(out_length + ((l + 1) * 2) > out_size) {
       out_size += ((l + 1) * 2) + 1024;
       out = realloc(out, out_size);
-      if(out == 0) return -1;
+      if(out == 0) {
+	if(debug_level == UNAC_DEBUG_LOW)
+	  DEBUG("realloc %d bytes failed\n", out_size);
+	return -1;
+      }
     }
     if(l > 0) {
+      /*
+       * If there is a decomposition, insert it in the output 
+       * string.
+       */
       for(k = 0; k < l; k++) {
 	out[out_length++] = (p[k] >> 8) & 0xff;
 	out[out_length++] = (p[k] & 0xff);
       }
     } else {
+      /*
+       * If there is no decomposition leave it unchanged
+       */
       out[out_length++] = in[i];
       out[out_length++] = in[i + 1];
     }
@@ -12623,6 +12748,10 @@ static int convert(const char* from, const char* to,
 	 * illegal sequences (EILSEQ) into a SPACE character 0x0020.
 	 *
 	 * In the general conversion case this behaviour is not desirable.
+	 * However, it is not the responsibility of this program to cope
+	 * with inconsistencies of the Unicode description and a bug report
+	 * should be submited to Unicode so that they can fix the problem.
+	 * 
 	 */
 	if(from_utf16) {
 	  const char* tmp = space;

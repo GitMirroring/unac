@@ -1,3 +1,13 @@
+unac (1.7.0-1) unstable; urgency=low
+
+  * rules bugous install using prefix= instead of DESTDIR
+
+  * upgrade rules to DH_COMPAT=3
+
+  * New upstream version
+
+ -- Loic Dachary (OuoU) <loic@debian.org>  Mon,  2 Sep 2002 12:59:11 +0200
+
 unac (1.6.0-1) unstable; urgency=low
 
   * New upstream version

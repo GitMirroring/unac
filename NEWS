@@ -1,3 +1,12 @@
+Version 1.7.0
+
+* Rune Nordbøe Skillingstad fixed Unicode-3.2 bug
+
+* Added debug information and improved regression test 
+  information level
+
+* Re-wrote manual pages for clarity and content
+
 Version 1.6.0
 
 * Upgrade to Unicode-3.2.0
