@@ -1,6 +1,6 @@
 Summary: A C library and a command that remove accents.
 Name: unac
-Version: 1.0.0
+Version: 1.1.0
 Release: 1
 License: GPL
 Vendor: Senga
