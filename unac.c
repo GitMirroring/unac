@@ -12521,6 +12521,10 @@ unac_data177
  */
 static int debug_level = UNAC_DEBUG_NONE;
 
+#define DEBUG debug_print("%s:%d: ", __FILE__, __LINE__); debug_print
+#define DEBUG_APPEND debug_print
+
+
 #ifdef UNAC_DEBUG_AVAILABLE
 
 /*
@@ -12544,8 +12548,6 @@ static void* debug_appdata = (void*)0;
  * Generate a debug message (arguments ala printf) and
  * send it to the doprint handler.
  */
-#define DEBUG debug_print("%s:%d: ", __FILE__, __LINE__), debug_print
-#define DEBUG_APPEND debug_print
 static void debug_print(const char* message, ...)
 {
 #define UNAC_MAXIMUM_MESSAGE_SIZE 512
@@ -12576,8 +12578,9 @@ void unac_debug_callback(int level, unac_debug_print_t function, void* data)
 }
 
 #else /* UNAC_DEBUG_AVAILABLE */
-#define DEBUG 
-#define DEBUG_APPEND
+static void debug_print(const char* message, ...)
+{
+}
 #endif /* UNAC_DEBUG_AVAILABLE */
 
 
@@ -12594,7 +12597,7 @@ static const char* utf16be()
 
   if(name == 0) {
     if((cd = iconv_open("UTF-16BE", "UTF-16BE")) == (iconv_t)-1) {
-      if(debug_level == UNAC_DEBUG_LOW) DEBUG("could not find UTF-16BE (see iconv -l), using UTF-16. If UTF-16 happens to be encoded in little endian, be prepared for an horrible mess.");
+      if(debug_level == UNAC_DEBUG_LOW) { DEBUG("could not find UTF-16BE (see iconv -l), using UTF-16. If UTF-16 happens to be encoded in little endian, be prepared for an horrible mess."); }
       name = "UTF-16";
     } else {
       iconv_close(cd);
@@ -12647,8 +12650,9 @@ int unac_string_utf16(const char* in, size_t in_length,
 	DEBUG_APPEND("untouched\n");
       } else {
 	int i;
-	for(i = 0; i < l; i++)
+	for(i = 0; i < l; i++) {
 	  DEBUG_APPEND("0x%04x ", p[i]);
+	}
 	DEBUG_APPEND("\n");
       }
     }
@@ -12659,8 +12663,9 @@ int unac_string_utf16(const char* in, size_t in_length,
       out_size += ((l + 1) * 2) + 1024;
       out = realloc(out, out_size);
       if(out == 0) {
-	if(debug_level == UNAC_DEBUG_LOW)
+	if(debug_level == UNAC_DEBUG_LOW) {
 	  DEBUG("realloc %d bytes failed\n", out_size);
+	}
 	return -1;
       }
     }
