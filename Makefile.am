@@ -39,7 +39,7 @@ unaccent_LDADD = libunac.la
 
 lib_LTLIBRARIES = libunac.la
 
-libunac_la_LDFLAGS = -release $(MAJOR_VERSION).$(MINOR_VERSION).$(MICRO_VERSION)
+libunac_la_LDFLAGS = -version-info $(MAJOR_VERSION):$(MINOR_VERSION):$(MICRO_VERSION)
 libunac_la_SOURCES = unac.c
 
 include_HEADERS = \
