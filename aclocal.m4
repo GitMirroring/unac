@@ -17,6 +17,103 @@ dnl To submit a macro to the repository send the macro (one macro per mail)
 dnl to Peter Simons <simons@cys.de>.
 dnl The repository itself is at http://research.cys.de/autoconf-archive/
 dnl
+
+dnl @synopsis AC_MANDATORY_HEADER(HEADER-FILE, [ACTION-IF-FOUND [, ACTION-IF-NOT-FOUND]])
+dnl
+dnl Same semantic as AC_CHECK_HEADER except that it aborts the configuration
+dnl script if the header file is not found.
+dnl
+dnl @version $Id: aclocal.m4,v 1.2 2000/09/28 16:22:24 loic Exp $
+dnl @author Loic Dachary <loic@senga.org>
+dnl
+AC_DEFUN([AC_MANDATORY_HEADER],
+[dnl Do the transliteration at runtime so arg 1 can be a shell variable.
+ac_safe=`echo "$1" | sed 'y%./+-%__p_%'`
+AC_MSG_CHECKING([for $1])
+AC_CACHE_VAL(ac_cv_header_$ac_safe,
+[AC_TRY_CPP([#include <$1>], eval "ac_cv_header_$ac_safe=yes",
+  eval "ac_cv_header_$ac_safe=no")])dnl
+if eval "test \"`echo '$ac_cv_header_'$ac_safe`\" = yes"; then
+  AC_MSG_RESULT(yes)
+  ifelse([$2], , :, [$2])
+else
+  AC_MSG_ERROR(header not found check config.log)
+ifelse([$3], , , [$3
+])dnl
+fi
+])
+
+dnl @synopsis AC_MANDATORY_HEADERS(HEADER-FILE... [, ACTION-IF-FOUND [, ACTION-IF-NOT-FOUND]])
+dnl
+dnl Same semantic as AC_CHECK_HEADERS except that it aborts the configuration
+dnl script if one of the headers file is not found.
+dnl
+dnl @version $Id: aclocal.m4,v 1.2 2000/09/28 16:22:24 loic Exp $
+dnl @author Loic Dachary <loic@senga.org>
+dnl 
+AC_DEFUN([AC_MANDATORY_HEADERS],
+[for ac_hdr in $1
+do
+AC_MANDATORY_HEADER($ac_hdr,
+[changequote(, )dnl
+  ac_tr_hdr=HAVE_`echo $ac_hdr | sed 'y%abcdefghijklmnopqrstuvwxyz./-%ABCDEFGHIJKLMNOPQRSTUVWXYZ___%'`
+changequote([, ])dnl
+  AC_DEFINE_UNQUOTED($ac_tr_hdr) $2], $3)dnl
+done
+])
+
+dnl @synopsis AC_MANDATORY_LIB(LIBRARY, FUNCTION [, ACTION-IF-FOUND [, ACTION-IF-NOT-FOUND [, OTHER-LIBRARIES]]])
+dnl
+dnl Same semantic as AC_CHECK_LIB except that it aborts the configuration
+dnl script if the library is not found or compilation fails.
+dnl
+dnl @version $Id: aclocal.m4,v 1.2 2000/09/28 16:22:24 loic Exp $
+dnl @author Loic Dachary <loic@senga.org>
+dnl
+AC_DEFUN([AC_MANDATORY_LIB],
+[AC_MSG_CHECKING([for $2 in -l$1])
+dnl Use a cache variable name containing both the library and function name,
+dnl because the test really is for library $1 defining function $2, not
+dnl just for library $1.  Separate tests with the same $1 and different $2s
+dnl may have different results.
+ac_lib_var=`echo $1['_']$2 | sed 'y%./+-%__p_%'`
+AC_CACHE_VAL(ac_cv_lib_$ac_lib_var,
+[ac_save_LIBS="$LIBS"
+LIBS="-l$1 $5 $LIBS"
+AC_TRY_LINK(dnl
+ifelse(AC_LANG, [FORTRAN77], ,
+ifelse([$2], [main], , dnl Avoid conflicting decl of main.
+[/* Override any gcc2 internal prototype to avoid an error.  */
+]ifelse(AC_LANG, CPLUSPLUS, [#ifdef __cplusplus
+extern "C"
+#endif
+])dnl
+[/* We use char because int might match the return type of a gcc2
+    builtin and then its argument prototype would still apply.  */
+char $2();
+])),
+	    [$2()],
+	    eval "ac_cv_lib_$ac_lib_var=yes",
+	    eval "ac_cv_lib_$ac_lib_var=no")
+LIBS="$ac_save_LIBS"
+])dnl
+if eval "test \"`echo '$ac_cv_lib_'$ac_lib_var`\" = yes"; then
+  AC_MSG_RESULT(yes)
+  ifelse([$3], ,
+[changequote(, )dnl
+  ac_tr_lib=HAVE_LIB`echo $1 | sed -e 's/[^a-zA-Z0-9_]/_/g' \
+    -e 'y/abcdefghijklmnopqrstuvwxyz/ABCDEFGHIJKLMNOPQRSTUVWXYZ/'`
+changequote([, ])dnl
+  AC_DEFINE_UNQUOTED($ac_tr_lib)
+  LIBS="-l$1 $LIBS"
+], [$3])
+else
+  AC_MSG_ERROR(library not found check config.log)
+ifelse([$4], , , [$4
+])dnl
+fi
+])
+
 dnl @synopsis AC_COMPILE_WARNINGS
 dnl
 dnl Set the maximum warning verbosity according to compiler used.
@@ -24,7 +121,7 @@ dnl Currently supports g++ and gcc.
 dnl This macro must be put after AC_PROG_CC and AC_PROG_CXX in
 dnl configure.in
 dnl
-dnl @version $Id: aclocal.m4,v 1.1 2000/09/22 23:11:18 loic Exp $
+dnl @version $Id: aclocal.m4,v 1.2 2000/09/28 16:22:24 loic Exp $
 dnl @author Loic Dachary <loic@senga.org>
 dnl
 
@@ -52,6 +149,77 @@ fi
 AC_MSG_RESULT($ac_compile_warnings_msg)
 unset ac_compile_warnings_msg
 unset ac_compile_warnings_opt
+])
+
+dnl @synopsis CHECK_ICONV()
+dnl
+dnl This macro searches for an installed iconv library. If nothing
+dnl was specified when calling configure, it searches first in /usr/local
+dnl and then in /usr. If the --with-iconv=DIR is specified, it will try
+dnl to find it in DIR/include/iconv.h and DIR/lib/libiconv.a. 
+dnl If --without-iconv is specified, the library is not searched at all.
+dnl
+dnl If either the header file (iconv.h) or the library (libiconv) is not
+dnl found, the configuration exits on error.
+dnl
+dnl The macro defines the symbol HAVE_LIBICONV if the library is found. 
+dnl You should use autoheader to include a definition for this symbol in 
+dnl a config.h.in file. Sample usage in a C/C++ source is as follows:
+dnl
+dnl   #ifdef HAVE_LIBICONV
+dnl   #include <iconv.h>
+dnl   #endif /* HAVE_LIBICONV */
+dnl
+dnl @version $Id: aclocal.m4,v 1.2 2000/09/28 16:22:24 loic Exp $
+dnl @author Loic Dachary <loic@senga.org>
+dnl
+AC_DEFUN([CHECK_ICONV],
+#
+# Handle user hints
+#
+[
+AC_MSG_CHECKING(if iconv is wanted)
+AC_ARG_WITH(iconv,
+[  --with-iconv[=DIR] root directory path of iconv installation [defaults to
+		    /usr/local or /usr if not found in /usr/local]
+  --without-iconv to disable iconv usage completely],
+[if test "$withval" != no ; then
+  AC_MSG_RESULT(yes)
+  if test "$withval" = "yes"
+  then
+    ICONV_HOME=/usr/local
+    if test ! -f "${ICONV_HOME}/include/iconv.h"
+    then
+      ICONV_HOME=/usr
+    fi
+  else
+    ICONV_HOME="$withval"
+  fi
+else
+  AC_MSG_RESULT(no)
+fi], [
+AC_MSG_RESULT(no)
+])
+
+#
+# Locate iconv, if wanted
+#
+if test -n "${ICONV_HOME}"
+then
+  #
+  # Adding /usr/lib or /usr/include to the flags/libs may
+  # hurt if using a compiler not installed in the standard 
+  # place.
+  #
+  if test "${ICONV_HOME}" != "/usr"
+  then
+    LDFLAGS="-L${ICONV_HOME}/lib $LDFLAGS"
+    CPPFLAGS="-I${ICONV_HOME}/include $CPPFLAGS"
+  fi
+
+  AC_MANDATORY_LIB(iconv, main)
+  AC_MANDATORY_HEADERS(iconv.h)
+fi
 ])
 
 # Do all the work for Automake.  This macro actually does too much --
@@ -172,7 +340,7 @@ done<<>>dnl>>)
 changequote([,]))])
 
 
-# serial 39 AC_PROG_LIBTOOL
+# serial 40 AC_PROG_LIBTOOL
 AC_DEFUN(AC_PROG_LIBTOOL,
 [AC_REQUIRE([AC_LIBTOOL_SETUP])dnl
 
@@ -185,7 +353,7 @@ LD="$LD" LDFLAGS="$LDFLAGS" LIBS="$LIBS" \
 LN_S="$LN_S" NM="$NM" RANLIB="$RANLIB" \
 DLLTOOL="$DLLTOOL" AS="$AS" OBJDUMP="$OBJDUMP" \
 ${CONFIG_SHELL-/bin/sh} $ac_aux_dir/ltconfig --no-reexec \
-$libtool_flags --no-verify $ac_aux_dir/ltmain.sh $host \
+$libtool_flags --no-verify $ac_aux_dir/ltmain.sh $lt_target \
 || AC_MSG_ERROR([libtool configure failed])
 
 # Reload cache, that may have been modified by ltconfig
@@ -217,6 +385,11 @@ AC_REQUIRE([AC_PROG_NM])dnl
 AC_REQUIRE([AC_PROG_LN_S])dnl
 dnl
 
+case "$target" in
+NONE) lt_target="$host" ;;
+*) lt_target="$target" ;;
+esac
+
 # Check for any special flags to pass to ltconfig.
 libtool_flags="--cache-file=$cache_file"
 test "$enable_shared" = no && libtool_flags="$libtool_flags --disable-shared"
@@ -235,7 +408,7 @@ test x"$silent" = xyes && libtool_flags="$libtool_flags --silent"
 
 # Some flags need to be propagated to the compiler or linker for good
 # libtool support.
-case "$host" in
+case "$lt_target" in
 *-*-irix6*)
   # Find out which ABI we are using.
   echo '[#]line __oline__ "configure"' > conftest.$ac_ext
@@ -451,7 +624,6 @@ else
   AC_MSG_RESULT(no)
 fi
 test -z "$LD" && AC_MSG_ERROR([no acceptable ld found in \$PATH])
-AC_SUBST(LD)
 AC_PROG_LD_GNU
 ])
 
@@ -497,14 +669,13 @@ else
 fi])
 NM="$ac_cv_path_NM"
 AC_MSG_RESULT([$NM])
-AC_SUBST(NM)
 ])
 
 # AC_CHECK_LIBM - check for math library
 AC_DEFUN(AC_CHECK_LIBM,
 [AC_REQUIRE([AC_CANONICAL_HOST])dnl
 LIBM=
-case "$host" in
+case "$lt_target" in
 *-*-beos* | *-*-cygwin*)
   # These system don't have libm
   ;;
@@ -533,6 +704,7 @@ AC_DEFUN(AC_LIBLTDL_CONVENIENCE, [AC_BEFORE([$0],[AC_LIBTOOL_SETUP])dnl
       ac_configure_args="$ac_configure_args --enable-ltdl-convenience" ;;
   esac
   LIBLTDL=ifelse($#,1,$1,['${top_builddir}/libltdl'])/libltdlc.la
+  INCLTDL=ifelse($#,1,-I$1,['-I${top_builddir}/libltdl'])
 ])
 
 # AC_LIBLTDL_INSTALLABLE[(dir)] - sets LIBLTDL to the link flags for
@@ -556,9 +728,11 @@ AC_DEFUN(AC_LIBLTDL_INSTALLABLE, [AC_BEFORE([$0],[AC_LIBTOOL_SETUP])dnl
   if test x"$enable_ltdl_install" = x"yes"; then
     ac_configure_args="$ac_configure_args --enable-ltdl-install"
     LIBLTDL=ifelse($#,1,$1,['${top_builddir}/libltdl'])/libltdl.la
+    INCLTDL=ifelse($#,1,-I$1,['-I${top_builddir}/libltdl'])
   else
     ac_configure_args="$ac_configure_args --enable-ltdl-install=no"
     LIBLTDL="-lltdl"
+    INCLTDL=
   fi
 ])
 
@@ -571,8 +745,8 @@ AC_DEFUN(AM_DISABLE_STATIC, [indir([AC_DISABLE_STATIC], $@)])dnl
 AC_DEFUN(AM_PROG_LD, [indir([AC_PROG_LD])])dnl
 AC_DEFUN(AM_PROG_NM, [indir([AC_PROG_NM])])dnl
 
-dnl This is just to quiet aclocal about the macro not being used
-if(a,b,[AC_DISABLE_FAST_INSTALL])dnl
+dnl This is just to silence aclocal about the macro not being used
+ifelse([AC_DISABLE_FAST_INSTALL])dnl
 
 # Add --enable-maintainer-mode option to configure.
 # From Jim Meyering

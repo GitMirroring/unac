@@ -60,10 +60,12 @@ int main(int argc, char** argv) {
     if(argc == 4) {
       if(unaccented_length != strlen(expected) ||
 	 !memcpy(unaccented, expected, unaccented_length)) {
+	free(unaccented);
 	return 1;
       }
     }
   }
+  free(unaccented);
 
   return 0;
 }

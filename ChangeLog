@@ -1,3 +1,17 @@
+Thu Sep 28 18:13:41 2000  Loic Dachary  <loic@senga.org>
+
+	* README (install): Add recommendations for Solaris
+
+	* unaccent.c (main): free the unaccented string before exit
+
+	* acinclude.m4: add --with-iconv option that does *not* include
+	  iconv by default and allows to specify a specific directory 
+	  as root of iconv installation.
+
+	* unac.c (convert): fix error condition tests that failed because
+	  they are unsigned and cannot be compared to -1. Change inclusion
+	  of sys/errno.h for errno.h.
+
 Wed Sep 20 19:34:07 2000  Loic Dachary  <loic@senga.org>
 
 	* release 1.0.0

@@ -22,7 +22,7 @@
 
 #include <stdlib.h>
 #include <iconv.h>
-#include <sys/errno.h>
+#include <errno.h>
 
 #include "unac.h"
 
@@ -9186,11 +9186,11 @@ static int convert(const char* from, const char* to,
   out_remain = out_size;
   out_base = out;
 
-  if((cd = iconv_open(to, from)) < 0) {
+  if((cd = iconv_open(to, from)) == (iconv_t)-1) {
     return -1;
   }
   do {
-    if(iconv(cd, &in, &in_length, &out, &out_remain) < 0) {
+    if(iconv(cd, &in, &in_length, &out, &out_remain) == (size_t)-1) {
       if(errno != E2BIG) {
 	return -1;
       }

@@ -1,4 +1,4 @@
-$Header: /sources/unac/unac/README,v 1.1 2000/09/22 23:11:20 loic Exp $
+$Header: /sources/unac/unac/README,v 1.2 2000/09/28 16:22:24 loic Exp $
 
 What is it ?
 ------------
@@ -21,7 +21,14 @@ The manual page of the unac library : man unac.
 How to install it ?
 -------------------
 
-./configure
+For OS that are not GNU/Linux we recommend to use the iconv library
+provided by Bruno Haible <haible@clisp.cons.org> at
+ftp://ftp.ilog.fr/pub/Users/haible/gnu/libiconv-1.3.tar.gz. Under
+Solaris-2.6 the native iconv library is not able to convert from
+ISO-8859-1 to UTF-16 directly, it must do ISO-8859-1 -> UTF-8 ->
+UTF-16 and vice versa.
+
+./configure [--with-iconv=/my/local]
 
 make all
 

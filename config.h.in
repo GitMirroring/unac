@@ -9,6 +9,3 @@
 
 /* Define if you have the iconv_open function.  */
 #undef HAVE_ICONV_OPEN
-
-/* Define if you have the iconv library (-liconv).  */
-#undef HAVE_LIBICONV

@@ -10,10 +10,10 @@ else
 	exit 1
 fi
 
-if ./unaccent iso-8859-1 été ete > /dev/null
+if ./unaccent ISO-8859-1 été ete > /dev/null
 then
 	:
 else
-	echo "unaccent iso-8859-1 été ete failed" >&2
+	echo "unaccent ISO-8859-1 été ete failed" >&2
 	exit 1
 fi
