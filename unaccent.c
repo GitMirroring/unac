@@ -44,14 +44,14 @@ int main(int argc, char** argv) {
     char buffer[BUFFER_SIZE];
     while(fgets(buffer, BUFFER_SIZE, stdin)) {
       if(unac_string(charset, buffer, strlen(buffer), &unaccented, &unaccented_length) < 0) {
-	perror("unac_string_charset");
+	perror("unac_string");
 	exit(1);
       }
       printf("%.*s", unaccented_length, unaccented);
     }
   } else {
     if(unac_string(charset, string, strlen(string), &unaccented, &unaccented_length) < 0) {
-      perror("unac_string_charset");
+      perror("unac_string");
       exit(1);
     }
 
